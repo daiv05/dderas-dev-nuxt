@@ -9,6 +9,7 @@ export interface ProjectTranslation {
   technologies: string
   features: string[]
   metricLabel?: string
+  metricNote?: string
 }
 
 export interface Project {
@@ -24,6 +25,64 @@ export interface Project {
 }
 
 export const projectList: Project[] = [
+  {
+    "id": "family-friendly",
+    "date": "2026",
+    "tags": [
+      "LLM",
+      "RAG",
+      "Gemini",
+      "pgvector",
+      "Laravel",
+      "Vue.js",
+      "PrimeVue",
+      "SSE",
+      "Cloud Run"
+    ],
+    "featured": false,
+    "cluster": "agents",
+    "metric": null,
+    "images": {},
+    "links": {
+      "live": "https://familyfriendlyelsalvador.com",
+      "repo": null,
+      "dataset": null
+    },
+    "translations": {
+      "en": {
+        "name": "Family Friendly El Salvador",
+        "description": "A conversational AI assistant for El Salvador's national family-tourism strategy: it answers families in Spanish or English and recommends real plans, places, events and services from the program's catalog and map.",
+        "longDescription": "Family Friendly El Salvador is the national family-tourism strategy. Its platform awards the Family Friendly seal to establishments, spaces, services and events, and publishes a catalog of family plans and an interactive map of certified places, nursing rooms, pediatric emergency services and more.\n\nI was the lead developer of the platform's conversational assistant. Each turn goes through a planner that classifies the request and decides which searches to run, then an orchestrator that queries the catalog, builds the answer with Gemini and streams it to the browser with server-sent events while the results render as cards linked to the map.\n\nRetrieval is hybrid: plan content is chunked and embedded with gemini-embedding-001 into PostgreSQL with pgvector, combined with structured filters such as age range, department and accessibility. The index tracks the embedding model version and re-embeds a plan when any of its child records change.\n\nBecause it is a public service used by families, the assistant runs behind several guards: crisis detection, a personal-data output filter, prompt-leak detection, terminology control and a per-conversation budget. It keeps conversation memory, detects the visitor's language automatically and degrades gracefully when a search backend is unavailable.\n\nThe backend is Laravel 12 with PostgreSQL and pgvector, deployed on Cloud Run with Cloud Tasks queues; the frontend is Vue 3 with PrimeVue and Tailwind CSS.",
+        "client": "Family Friendly El Salvador, national family-tourism strategy",
+        "category": "Conversational AI / RAG",
+        "technologies": "Gemini, gemini-embedding-001, PostgreSQL + pgvector, Laravel 12, Vue 3, PrimeVue, Tailwind CSS, Cloud Run, Cloud Tasks",
+        "features": [
+          "Turn planner and orchestrator that decide which catalog searches each message needs",
+          "Hybrid retrieval: Gemini embeddings in pgvector plus structured filters (age, location, accessibility)",
+          "Answers streamed with server-sent events and rendered as cards linked to the Family Friendly map",
+          "Guardrails: crisis detection, personal-data filter, prompt-leak detection and per-conversation budget",
+          "Conversation memory and automatic Spanish/English detection",
+          "Embedding index versioned by model and refreshed when plan data changes"
+        ]
+      },
+      "es": {
+        "name": "Family Friendly El Salvador",
+        "description": "Un asistente conversacional con IA para la estrategia nacional de turismo familiar de El Salvador: responde a las familias en español o inglés y recomienda planes, lugares, eventos y servicios reales del catálogo y el mapa del programa.",
+        "longDescription": "Family Friendly El Salvador es la estrategia nacional de turismo familiar. Su plataforma otorga el Sello Family Friendly a establecimientos, espacios, servicios y eventos, y publica un catálogo de planes familiares y un mapa interactivo de lugares certificados, salas de lactancia, emergencias pediátricas y más.\n\nFui el desarrollador principal del asistente conversacional de la plataforma. Cada turno pasa por un planificador que clasifica la petición y decide qué búsquedas ejecutar, y luego por un orquestador que consulta el catálogo, construye la respuesta con Gemini y la transmite al navegador con server-sent events mientras los resultados se muestran como tarjetas enlazadas al mapa.\n\nLa recuperación es híbrida: el contenido de los planes se fragmenta y se convierte en embeddings con gemini-embedding-001 en PostgreSQL con pgvector, combinado con filtros estructurados como rango de edad, departamento y accesibilidad. El índice registra la versión del modelo de embeddings y vuelve a generar el embedding de un plan cuando cambia cualquiera de sus registros relacionados.\n\nComo es un servicio público usado por familias, el asistente funciona detrás de varias protecciones: detección de crisis, filtro de datos personales en la salida, detección de filtración del prompt, control de terminología y un presupuesto por conversación. Mantiene memoria de la conversación, detecta el idioma del visitante automáticamente y se degrada con elegancia cuando un motor de búsqueda no está disponible.\n\nEl backend es Laravel 12 con PostgreSQL y pgvector, desplegado en Cloud Run con colas de Cloud Tasks; el frontend es Vue 3 con PrimeVue y Tailwind CSS.",
+        "client": "Family Friendly El Salvador, estrategia nacional de turismo familiar",
+        "category": "IA conversacional / RAG",
+        "technologies": "Gemini, gemini-embedding-001, PostgreSQL + pgvector, Laravel 12, Vue 3, PrimeVue, Tailwind CSS, Cloud Run, Cloud Tasks",
+        "features": [
+          "Planificador y orquestador de turnos que deciden qué búsquedas necesita cada mensaje",
+          "Recuperación híbrida: embeddings de Gemini en pgvector más filtros estructurados (edad, ubicación, accesibilidad)",
+          "Respuestas transmitidas con server-sent events y mostradas como tarjetas enlazadas al mapa Family Friendly",
+          "Protecciones: detección de crisis, filtro de datos personales, detección de filtración del prompt y presupuesto por conversación",
+          "Memoria de conversación y detección automática de español e inglés",
+          "Índice de embeddings versionado por modelo y actualizado cuando cambian los datos del plan"
+        ]
+      }
+    }
+  },
   {
     "id": "doctormaiz",
     "date": "2025",
@@ -58,6 +117,7 @@ export const projectList: Project[] = [
         "category": "Edge AI / Computer vision",
         "technologies": "PyTorch, EfficientNet-Lite0, TensorFlow Lite (int8), ONNX, Optuna, scikit-learn, FastAPI, Modal",
         "metricLabel": "macro-F1 · 3.56 MB · ~60 ms offline on Android",
+        "metricNote": "0.60 on unseen sources",
         "features": [
           "33,438 images from 8 public sources, deduplicated with perceptual hashing",
           "EfficientNet-Lite0 int8 TFLite: 0.947 macro-F1 and 97.9% accuracy",
@@ -77,6 +137,7 @@ export const projectList: Project[] = [
         "category": "IA en el borde / Visión por computadora",
         "technologies": "PyTorch, EfficientNet-Lite0, TensorFlow Lite (int8), ONNX, Optuna, scikit-learn, FastAPI, Modal",
         "metricLabel": "macro-F1 · 3.56 MB · ~60 ms offline en Android",
+        "metricNote": "0.60 en fuentes no vistas",
         "features": [
           "33,438 imágenes de 8 fuentes públicas, deduplicadas con hash perceptual",
           "EfficientNet-Lite0 int8 TFLite: 0.947 de macro-F1 y 97.9% de exactitud",
@@ -120,42 +181,38 @@ export const projectList: Project[] = [
     },
     "translations": {
       "en": {
-        "name": "FIA Incident Management System - UES",
-        "description": "PWA built for a university faculty to stop managing incidents in WhatsApp and paper. Full lifecycle: reporting, assignment, resolution, audits and dashboards.",
-        "longDescription": "ReportFIA is a PWA application built with Laravel that enables creating, assigning, tracking, and resolving incident reports, managing personnel and resources, auditing operations, and visualizing metrics for decision-making. \n\n The system was developed to optimize the faculty's internal management; the main requirement was to have a digital tool that centralized and automated the incident handling process. The faculty sought to improve report tracking and resolution, as well as enhance communication between students, staff, and administration. \n\n The choice of technologies was made in collaboration with the client (FIA-UES) and the development team. Laravel was chosen for its robustness and ease of building scalable web applications, TailwindCSS for rapid and responsive design, Chart.js for data visualizations, and PWA to ensure a smooth mobile experience since most users were expected to access it from mobile devices. \n\n The project began with a detailed analysis of the client's requirements through periodic meetings, followed by initial interface designs (using Figma) and system architecture planning. Implementation was carried out in phases, starting with basic reporting and tracking functionalities, followed by additional modules such as personnel management, audits, and analytical dashboards. \n\n Throughout development, continuous testing was conducted with key faculty users to ensure the system met their needs and was adjusted based on their feedback. Finally, the system was deployed in a production environment, and administrative staff were trained for effective use.",
-        "client": "Faculty of Engineering and Architecture - UES",
+        "name": "FIA Incident Management System – UES",
+        "description": "A PWA for a university faculty that was handling incidents over WhatsApp and paper. It covers reporting, assignment, resolution, audits and dashboards.",
+        "longDescription": "ReportFIA is a Laravel PWA for the Faculty of Engineering and Architecture at UES. Users create, assign, track and resolve incident reports, and the faculty manages personnel and resources, audits operations and reads metrics to make decisions.\n\nThe faculty wanted one tool that centralized and automated incident handling, and better communication between students, staff and administration. We chose the stack together with the client: Laravel, TailwindCSS, Chart.js for the charts, and a PWA because most people would open it on their phones.\n\nWe started with periodic meetings to gather requirements, then Figma designs and the architecture. The build went in phases: basic reporting and tracking first, then personnel, audits and the dashboards, with key faculty users testing along the way. It went to production and I trained the administrative staff.",
+        "client": "Faculty of Engineering and Architecture – UES",
         "category": "Incident management / Maintenance",
         "technologies": "Laravel 10.x, TailwindCSS, Chart.js, MySQL, PWA, Spatie Permission, Audits, Reports, Excel",
         "features": [
-          "Full lifecycle incident reporting and tracking",
-          "Personnel and position management with assignments",
-          "Inventory and institutional asset control",
-          "Comprehensive audit logging and traceability",
-          "Analytics dashboard with export capabilities",
-          "Authentication and RBAC access control",
-          "PWA-ready with mobile screenshots and icons",
-          "Bulk import from Excel with validation",
-          "Responsive, modern UI and real-time notifications"
+          "Incident reports from creation to resolution",
+          "Personnel, positions and assignments, plus inventory of institutional assets",
+          "Audit log with full traceability",
+          "Dashboard with exports",
+          "Login and role-based access control",
+          "PWA with mobile icons and screenshots, and real-time notifications",
+          "Bulk Excel import with validation"
         ],
         "metricLabel": "students and 200+ staff served"
       },
       "es": {
-        "name": "Sistema para el control de incidencias FIA - UES",
-        "description": "PWA construida para que una facultad universitaria dejara de gestionar incidencias por WhatsApp y papel. Ciclo completo: reporte, asignación, resolución, auditorías y dashboards.",
-        "longDescription": "ReportFIA es una aplicación PWA desarrollada en Laravel que permite crear, asignar, seguir y resolver reportes de incidencias, gestionar personal y recursos, auditar operaciones y visualizar métricas para la toma de decisiones. \n\n El sistema surgió para optimizar la gestión interna de la facultad, el requerimiento principal era contar con una herramienta digital que centralizara y automatizara el proceso de manejo de incidencias, la facultad tenía interés en llevar un mejor control de los reportes y su resolución, así como mejorar la comunicación entre estudiantes, personal y administración. \n\nLa elección de las tecnologías fue en conjunto con el cliente (FIA-UES) y el equipo de desarrollo, se optó por Laravel debido a su robustez y facilidad para construir aplicaciones web escalables, TailwindCSS se seleccionó para un diseño rápido y responsivo, Chart.js para las visualizaciones de datos, y PWA para asegurar una experiencia móvil fluida, ya que se esperaba que la mayoría de usuarios accedieran desde dispositivos móviles. \n\n Se inició con un análisis detallado de los requerimientos del cliente, tomados mediante reuniones periódicas, seguido por los diseños iniciales de la interfaz (utilizando Figma) y la arquitectura del sistema. La implementación se llevó a cabo en fases, comenzando por las funcionalidades básicas de reportes y seguimiento, para luego integrar módulos adicionales como gestión de personal, auditorías y dashboards analíticos. \n\n Durante el desarrollo, se realizaron pruebas continuas con usuarios clave de la facultad para asegurar que el sistema cumpliera con sus necesidades y se ajustara según su feedback. Finalmente, se desplegó el sistema en un entorno de producción y se capacitó al personal administrativo para su uso efectivo.",
-        "client": "Facultad de Ingeniería y Arquitectura - UES",
+        "name": "Sistema para el control de incidencias FIA – UES",
+        "description": "Una PWA para una facultad universitaria que manejaba las incidencias por WhatsApp y papel. Cubre reporte, asignación, resolución, auditorías y dashboards.",
+        "longDescription": "ReportFIA es una PWA hecha con Laravel para la Facultad de Ingeniería y Arquitectura de la UES. Permite crear, asignar, dar seguimiento y resolver reportes de incidencias, y a la facultad le sirve para gestionar personal y recursos, auditar operaciones y consultar métricas para tomar decisiones.\n\nLa facultad quería una sola herramienta que centralizara y automatizara el manejo de incidencias, y que mejorara la comunicación entre estudiantes, personal y administración. El stack lo elegimos junto con el cliente: Laravel, TailwindCSS, Chart.js para las gráficas, y PWA porque la mayoría abriría la app desde el teléfono.\n\nEmpezamos con reuniones periódicas para levantar requerimientos, luego los diseños en Figma y la arquitectura. La implementación fue por fases: primero reportes y seguimiento básicos, después personal, auditorías y dashboards, con usuarios clave de la facultad probando en el camino. Se desplegó en producción y capacité al personal administrativo.",
+        "client": "Facultad de Ingeniería y Arquitectura – UES",
         "category": "Gestión de incidencias / Mantenimiento",
         "technologies": "Laravel 10.x, TailwindCSS, Flowbite, Chart.js, MySQL, PWA, Spatie Permission, Audits, Reports, MS Excel",
         "features": [
-          "Creación y seguimiento completo del ciclo de vida de reportes",
-          "Gestión de personal, puestos y asignaciones",
-          "Control de inventario y bienes patrimoniales",
-          "Registro y consulta de auditoría completa",
-          "Dashboard de estadísticas con exportación a varios formatos",
-          "Autenticación y control de acceso por roles (RBAC)",
-          "PWA con assets y capturas para experiencia móvil",
-          "Importación masiva desde Excel y validaciones",
-          "Notificaciones y experiencia responsive"
+          "Reportes de incidencias desde su creación hasta su resolución",
+          "Personal, puestos y asignaciones, más inventario de bienes institucionales",
+          "Bitácora de auditoría con trazabilidad completa",
+          "Dashboard con exportación",
+          "Inicio de sesión y control de acceso por roles",
+          "PWA con íconos y capturas para móvil, y notificaciones en tiempo real",
+          "Importación masiva desde Excel con validaciones"
         ],
         "metricLabel": "estudiantes y 200+ empleados beneficiados"
       }
@@ -195,45 +252,37 @@ export const projectList: Project[] = [
     "translations": {
       "en": {
         "name": "Vynta",
-        "description": "A Windows desktop tool I built to learn Tauri and Rust. It ended up being way bigger than expected - and even made it to the Microsoft Store.",
-        "longDescription": "Vynta is a desktop application for Windows that allows you to annotate, highlight, and magnify any part of the screen in real time, without interrupting applications running underneath. It's the Windows equivalent of what Presentify offers on macOS: drawing, spotlight, dynamic zoom, and whiteboard, all from customizable global shortcuts.\n\nThe project began as an experiment to learn Tauri and Rust, but it grew into a real tool. The stack is Vue 3 + TypeScript on the frontend, and Rust on the backend, with direct access to Windows APIs (Win32, Magnification API, DXGI, Direct3D 11) to manage overlay windows, screenshots, and the zoom engine.\n\nThe decision to use Tauri? To learn, to experiment, nothing more than that, because realistically, using WebView with its RAM consumption is a terrible decision-something you want to minimize in an application that will be running in the background and that technically doesn't do anything resource-intensive. The frontend with Vue 3 + Pinia allowed me to clearly separate the state logic from the components, and internationalization (vue-i18n) was something I added early on to support English and Spanish from the start.\n\nThe biggest technical challenge was the zoom engine: I implemented two backends (Windows Magnification API and DXGI + Direct3D 11) and exposed a runtime option for the user to choose based on their hardware and compatibility. DXGI mode captures actual screen frames via the GPU, while Magnifier mode uses the system's native API. Each has its trade-offs in terms of compatibility and performance.\n\nOther interesting challenges: managing multiple transparent overlay windows that coexist without stealing the user's focus, global shortcuts that work even when the app is not in the foreground, configuration persistence using the Tauri store plugin, and active monitor detection for multi-monitor support.\n\nI configured CI/CD with GitHub Actions: three separate pipelines for code quality (oxlint, type-check), automatic versioning (Release Please with Conventional Commits), and build + publish the installer (.msi and .exe) for Windows.",
+        "description": "A Windows desktop tool I built to learn Tauri and Rust. It grew a lot bigger than I expected and ended up on the Microsoft Store.",
+        "longDescription": "Vynta lets you annotate, highlight and magnify any part of the screen in real time without interrupting the apps underneath. It's the Windows counterpart of what Presentify does on macOS: drawing, spotlight, dynamic zoom and a whiteboard, all from customizable global shortcuts.\n\nIt started as an experiment to learn Tauri and Rust and turned into a real tool. The frontend is Vue 3, TypeScript and Pinia, with vue-i18n for English and Spanish from day one. The Rust backend talks directly to Win32, the Magnification API, DXGI and Direct3D 11 for overlay windows, screenshots and zoom. I picked Tauri to learn, nothing more: a WebView's RAM cost is a bad fit for an app that sits in the background and does nothing heavy.\n\nThe hardest part was the zoom engine. It has two backends, the Windows Magnification API and DXGI with Direct3D 11, and the user picks one at runtime depending on hardware and compatibility. DXGI captures real screen frames through the GPU, while Magnifier uses the system's native API. Each trades compatibility against performance. Other tricky parts were transparent overlay windows that don't steal focus, global shortcuts that work in the background, settings persistence with the Tauri store plugin, and detecting the active monitor.\n\nCI/CD runs on GitHub Actions in three pipelines: code quality (oxlint, type-check), automatic versioning (Release Please with Conventional Commits), and building and publishing the .msi and .exe installers.",
         "client": "Personal project",
         "category": "Productivity tool / Desktop",
         "technologies": "Tauri v2, Rust, Vue 3, TypeScript, Pinia, vue-i18n, Win32 API, DXGI, Direct3D 11, Magnification API, oxlint, Husky",
         "features": [
-          "Real-time screen annotations (pen, marker, shapes, arrows, text)",
-          "Cursor highlight with customizable halo",
-          "Spotlight: dims the screen except the area around the cursor",
-          "Independent whiteboard with PNG export",
-          "Dynamic zoom with two engines: Magnification API and DXGI + Direct3D 11",
-          "Fully customizable global shortcuts",
-          "Multi-monitor support",
-          "Internationalization (English and Spanish)",
-          "Automatic configuration persistence",
-          "Published on the Microsoft Store",
-          "CI/CD with GitHub Actions (lint, type-check, build, release)"
+          "Real-time screen annotations: pen, marker, shapes, arrows and text",
+          "Cursor highlight with an adjustable halo",
+          "Spotlight that dims everything except the area around the cursor",
+          "Separate whiteboard with PNG export",
+          "Zoom with two engines, Magnification API or DXGI + Direct3D 11",
+          "Customizable global shortcuts and multi-monitor support",
+          "English and Spanish interface, settings saved automatically"
         ],
         "metricLabel": "published desktop app"
       },
       "es": {
         "name": "Vynta",
-        "description": "Una herramienta de escritorio para Windows que construí para aprender Tauri y Rust. Terminó siendo bastante más grande de lo esperado - y hasta llegó a Microsoft Store.",
-        "longDescription": "Vynta es una aplicación de escritorio para Windows que permite anotar, resaltar y magnificar cualquier parte de la pantalla en tiempo real, sin interrumpir las aplicaciones que están debajo. Es el equivalente en Windows de lo que Presentify ofrece en macOS: dibujar, spotlight, zoom dinámico y whiteboard, todo desde atajos globales personalizables.\n\nEl proyecto nació como un experimento para aprender Tauri y Rust, pero fue creciendo hasta convertirse en una herramienta real. El stack es Vue 3 + TypeScript en el frontend, y Rust en el backend, con acceso directo a las APIs de Windows (Win32, Magnification API, DXGI, Direct3D 11) para gestionar ventanas overlay, captura de pantalla y el motor de zoom.\n\n¿La decisión de usar Tauri? Conocer, experimentar, nada mas que eso, porque siendo realistas es una pésima decisión utilizar WebView con su consumo de RAM, algo que quieres reducir en una aplicación que tendrás corriendo en segundo plano y que técnicamente no hace nada pesado. El frontend con Vue 3 + Pinia me permitió separar bien la lógica de estado de los componentes, y la internacionalización (vue-i18n) fue algo que agregué temprano para soportar inglés y español desde el inicio.\n\nEl mayor reto técnico fue el motor de zoom: implementé dos backends (Windows Magnification API y DXGI + Direct3D 11) y expuse una opción en runtime para que el usuario elija según su hardware y compatibilidad. El modo DXGI captura frames reales de la pantalla vía GPU, mientras que el modo Magnifier usa la API nativa del sistema. Cada uno tiene sus trade-offs en términos de compatibilidad y rendimiento.\n\nOtros desafíos interesantes: gestión de múltiples ventanas overlay transparentes que coexisten sin robarse el foco del usuario, atajos globales que funcionan incluso cuando la app no está en primer plano, persistencia de configuración usando el plugin de store de Tauri, y detección de monitor activo para soporte multi-monitor.\n\nEl CI/CD lo configuré con GitHub Actions: tres pipelines separados para calidad de código (oxlint, type-check), versionado automático (Release Please con Conventional Commits) y build + publicación del instalador (.msi y .exe) para Windows.",
+        "description": "Una herramienta de escritorio para Windows que hice para aprender Tauri y Rust. Creció bastante más de lo que esperaba y terminó en la Microsoft Store.",
+        "longDescription": "Vynta permite anotar, resaltar y ampliar cualquier parte de la pantalla en tiempo real sin interrumpir las aplicaciones que están debajo. Es el equivalente en Windows de lo que Presentify hace en macOS: dibujo, spotlight, zoom dinámico y pizarra, todo desde atajos globales personalizables.\n\nEmpezó como un experimento para aprender Tauri y Rust y terminó siendo una herramienta de verdad. El frontend es Vue 3, TypeScript y Pinia, con vue-i18n para inglés y español desde el principio. El backend en Rust habla directo con Win32, la Magnification API, DXGI y Direct3D 11 para las ventanas overlay, las capturas y el zoom. Elegí Tauri para aprender, nada más: el consumo de RAM de un WebView es una mala idea para una app que vive en segundo plano y no hace nada pesado.\n\nLo más difícil fue el motor de zoom. Tiene dos backends, la Magnification API de Windows y DXGI con Direct3D 11, y el usuario elige uno en tiempo de ejecución según su hardware y compatibilidad. DXGI captura frames reales de la pantalla por GPU, mientras que Magnifier usa la API nativa del sistema. Cada uno cambia compatibilidad por rendimiento. Otras partes complicadas fueron las ventanas overlay transparentes que no le quitan el foco al usuario, los atajos globales que funcionan en segundo plano, guardar la configuración con el plugin de store de Tauri y detectar el monitor activo.\n\nEl CI/CD corre en GitHub Actions con tres pipelines: calidad de código (oxlint, type-check), versionado automático (Release Please con Conventional Commits), y compilación y publicación de los instaladores .msi y .exe.",
         "client": "Proyecto personal",
         "category": "Herramienta de productividad / Desktop",
         "technologies": "Tauri v2, Rust, Vue 3, TypeScript, Pinia, vue-i18n, Win32 API, DXGI, Direct3D 11, Magnification API, oxlint, Husky",
         "features": [
-          "Anotaciones en pantalla en tiempo real (pluma, marcador, formas, flechas, texto)",
-          "Resaltado de cursor con halo personalizable",
-          "Spotlight: oscurece la pantalla excepto el área del cursor",
-          "Whiteboard independiente con exportación a PNG",
-          "Zoom dinámico con dos motores: Magnification API y DXGI + Direct3D 11",
-          "Atajos globales completamente personalizables",
-          "Soporte multi-monitor",
-          "Internacionalización (inglés y español)",
-          "Persistencia de configuración automática",
-          "Publicado en el Microsoft Store",
-          "CI/CD con GitHub Actions (lint, type-check, build, release)"
+          "Anotaciones en pantalla en tiempo real: pluma, marcador, formas, flechas y texto",
+          "Resaltado de cursor con halo ajustable",
+          "Spotlight que oscurece todo menos el área alrededor del cursor",
+          "Pizarra independiente con exportación a PNG",
+          "Zoom con dos motores, Magnification API o DXGI + Direct3D 11",
+          "Atajos globales personalizables y soporte para varios monitores",
+          "Interfaz en inglés y español, configuración guardada automáticamente"
         ],
         "metricLabel": "app de escritorio publicada"
       }
@@ -273,35 +322,35 @@ export const projectList: Project[] = [
     "translations": {
       "en": {
         "name": "Personal Portfolio & Blog - deras.dev",
-        "description": "This site: a static, bilingual portfolio where the 3D background is a real embedding space of my own work, plus a technical blog.",
-        "longDescription": "deras.dev is my portfolio and technical blog, built with Nuxt 4 and fully prerendered as a static site in English and Spanish.\n\nThe point cloud behind the home page is not decoration. A local script exports every project, experience bullet, capability and blog paragraph, embeds them with sentence-transformers (all-MiniLM-L6-v2), reduces the vectors to 3D with UMAP and writes a versioned JSON file. The page renders that space with TresJS and Three.js: one instanced mesh for the points, line segments for nearest-neighbor edges, and a camera that travels to each cluster as you scroll.\n\nThe live query in the hero is a real top-k similarity search: suggested queries are embedded ahead of time with the same model, so the browser only reads precomputed neighbors and no model runs on the client. Free text resolves to the closest suggested query by keyword overlap.\n\nPerformance and accessibility shaped the architecture. All content is real HTML, the 3D canvas loads only on the client after the first paint, caps its pixel ratio and pauses when hidden, and visitors with reduced motion, no WebGL, save-data or low-end devices get a static SVG of the same space.\n\nThe design system is custom (Fraunces and JetBrains Mono on a warm paper palette) and replaced Vuetify entirely. Motion uses GSAP with ScrollTrigger and Lenis, and the blog keeps using @nuxt/content with KaTeX and Mermaid.",
+        "description": "This site: a static, bilingual portfolio whose home page shows a 3D embedding space of my own text, plus a technical blog.",
+        "longDescription": "deras.dev is my portfolio and technical blog. It's built with Nuxt 4 and prerendered as a static site in English and Spanish, with a single-column design in Geist and one blue accent.\n\nThe home page shows an interactive 3D embedding space of the site's own text. A local script embeds every project, experience bullet and blog paragraph with all-MiniLM-L6-v2, UMAP reduces the vectors to 3D, and plain three.js draws them as instanced points plus nearest-neighbor edges. You can drag it to rotate, and hovering a project row moves the camera to that project's cluster.\n\nThe query box shows precomputed top neighbors with their cosine similarity, so no model runs in the browser.\n\nThe canvas loads after first paint and pauses when hidden. With reduced motion, no WebGL or a low-end device, you get a static SVG of the same space instead. The blog uses @nuxt/content with KaTeX and Mermaid.",
         "client": "Personal project",
         "category": "Portfolio / Technical blog",
         "technologies": "Nuxt 4, Vue 3, TresJS, Three.js, GSAP + ScrollTrigger, Lenis, @nuxt/content, @nuxtjs/i18n, TypeScript, Python (sentence-transformers, UMAP), Vitest",
         "features": [
-          "Real embedding space of my own content, reduced to 3D with UMAP",
-          "Live top-k similarity query over precomputed neighbors",
-          "TresJS scene with instanced points and scroll-driven camera",
+          "Embedding space of the site's own text, reduced to 3D with UMAP",
+          "Drag to rotate; hovering a project row moves the camera to its cluster",
+          "Query box with precomputed top neighbors and cosine similarity",
+          "Plain three.js: instanced points and nearest-neighbor edges",
           "Static SVG fallback for reduced motion, no WebGL and low-end devices",
-          "Custom Field Notes design system with light and dark themes",
-          "Bilingual static site with sitemap and hreflang",
+          "Static site in English and Spanish",
           "Blog with Markdown, KaTeX and Mermaid"
         ]
       },
       "es": {
         "name": "Portfolio & Blog Personal - deras.dev",
-        "description": "Este sitio: un portafolio estático y bilingüe donde el fondo 3D es un espacio de embeddings real de mi propio trabajo, más un blog técnico.",
-        "longDescription": "deras.dev es mi portafolio y blog técnico, construido con Nuxt 4 y prerenderizado por completo como sitio estático en inglés y español.\n\nLa nube de puntos detrás de la página principal no es decoración. Un script local exporta cada proyecto, logro de experiencia, capacidad y párrafo del blog, los convierte en embeddings con sentence-transformers (all-MiniLM-L6-v2), reduce los vectores a 3D con UMAP y escribe un JSON versionado. La página dibuja ese espacio con TresJS y Three.js: un único mesh instanciado para los puntos, segmentos de línea para las aristas entre vecinos cercanos y una cámara que viaja a cada cúmulo mientras haces scroll.\n\nLa consulta en vivo del hero es una búsqueda real top-k por similitud: las consultas sugeridas se convierten en embeddings de antemano con el mismo modelo, así que el navegador solo lee vecinos precalculados y no corre ningún modelo en el cliente. El texto libre se resuelve a la consulta sugerida más cercana por palabras clave.\n\nEl rendimiento y la accesibilidad definieron la arquitectura. Todo el contenido es HTML real, el canvas 3D se carga solo en el cliente después del primer pintado, limita su resolución y se pausa cuando no está visible, y quienes tienen movimiento reducido, no tienen WebGL, usan ahorro de datos o equipos de gama baja ven un SVG estático del mismo espacio.\n\nEl sistema de diseño es propio (Fraunces y JetBrains Mono sobre una paleta cálida de papel) y reemplazó por completo a Vuetify. El movimiento usa GSAP con ScrollTrigger y Lenis, y el blog sigue usando @nuxt/content con KaTeX y Mermaid.",
+        "description": "Este sitio: un portafolio estático y bilingüe cuya página principal muestra un espacio 3D de embeddings de mi propio texto, más un blog técnico.",
+        "longDescription": "deras.dev es mi portafolio y blog técnico. Está hecho con Nuxt 4 y prerenderizado como sitio estático en inglés y español, con un diseño de una sola columna en Geist y un único acento azul.\n\nLa página principal muestra un espacio 3D interactivo de embeddings del texto del propio sitio. Un script local convierte cada proyecto, logro de experiencia y párrafo del blog en embeddings con all-MiniLM-L6-v2, UMAP reduce los vectores a 3D, y three.js a secas los dibuja como puntos instanciados más aristas entre vecinos cercanos. Se puede arrastrar para rotarlo, y al pasar el cursor sobre la fila de un proyecto la cámara se mueve al cúmulo de ese proyecto.\n\nEl cuadro de consulta muestra los vecinos más cercanos precalculados con su similitud coseno, así que no corre ningún modelo en el navegador.\n\nEl canvas se carga después del primer pintado y se pausa cuando no está visible. Con movimiento reducido, sin WebGL o en un equipo de gama baja se muestra en su lugar un SVG estático del mismo espacio. El blog usa @nuxt/content con KaTeX y Mermaid.",
         "client": "Proyecto personal",
         "category": "Portfolio / Blog técnico",
         "technologies": "Nuxt 4, Vue 3, TresJS, Three.js, GSAP + ScrollTrigger, Lenis, @nuxt/content, @nuxtjs/i18n, TypeScript, Python (sentence-transformers, UMAP), Vitest",
         "features": [
-          "Espacio de embeddings real de mi propio contenido, reducido a 3D con UMAP",
-          "Consulta top-k en vivo sobre vecinos precalculados",
-          "Escena TresJS con puntos instanciados y cámara guiada por el scroll",
+          "Espacio de embeddings del texto del propio sitio, reducido a 3D con UMAP",
+          "Se arrastra para rotar; al pasar sobre la fila de un proyecto la cámara va a su cúmulo",
+          "Cuadro de consulta con vecinos precalculados y similitud coseno",
+          "three.js a secas: puntos instanciados y aristas entre vecinos cercanos",
           "Respaldo SVG estático para movimiento reducido, sin WebGL y equipos de gama baja",
-          "Sistema de diseño propio Field Notes con temas claro y oscuro",
-          "Sitio estático bilingüe con sitemap y hreflang",
+          "Sitio estático en inglés y español",
           "Blog en Markdown con KaTeX y Mermaid"
         ]
       }
@@ -334,32 +383,32 @@ export const projectList: Project[] = [
     "translations": {
       "en": {
         "name": "MusyCharts",
-        "description": "A Spotify dashboard I built to learn OAuth 2.0 properly. Ended up using OAuth at my next job - so that worked out.",
-        "longDescription": "MusyCharts connects to the Spotify API to fetch personalized statistics and display them using amCharts 5 in interactive dashboards that reveal listening habits and top genres. The app allows users to authenticate via OAuth 2.0, select time ranges, and explore their listening trends through dynamic charts and a modern, responsive design. \n\n It is a personal project developed to learn about API integration, OAuth authentication, and data visualization on the web (and practicing OAuth was a great choice since I ended up working with it in my next job). \n\n The decision to use Vue.js and Vuetify was based on their ease of building reactive interfaces and modular components (although you don't really need a full framework for something like this, it was more for practice), while I chose amCharts 5 because I wanted to try another library besides Charts.js and this one looked quite promising. \n\n Development began with setting up the environment and laying out some views (in this case I didn't use Figma and went straight to code), followed by testing and implementing OAuth 2.0 authentication. Then the dashboards were designed and developed using amCharts 5 to visually represent the fetched data. \n\n Later on, I decided to do a complete redesign to make the interface more appealing and improve user experience, adding new visualizations and optimizing overall application performance.",
+        "description": "A Spotify dashboard I built to learn OAuth 2.0 properly. It paid off: I used OAuth again at my next job.",
+        "longDescription": "MusyCharts connects to the Spotify API and shows your listening stats in amCharts 5 dashboards: top genres, listening habits and trends over the time ranges you pick. Users sign in with OAuth 2.0.\n\nIt's a personal project to learn API integration, OAuth and data visualization on the web. Practicing OAuth turned out well, since I worked with it at my next job.\n\nI used Vue.js and Vuetify for reactive interfaces and modular components, though you don't need a full framework for something this small. It was practice. I picked amCharts 5 because I wanted to try a library other than Chart.js. I skipped Figma and went straight to code: environment and a few views first, then OAuth, then the dashboards.\n\nLater I redesigned the whole interface, added new visualizations and improved performance.",
         "client": "Personal project",
         "category": "Data visualization",
         "technologies": "Vue.js, Vuetify, Spotify API, amCharts 5, OAuth 2.0",
         "features": [
-          "OAuth 2.0 authentication with Spotify",
-          "Top tracks and artists by custom ranges",
-          "Genre analysis with dynamic charts",
-          "Multi-view interactive dashboard",
-          "Responsive, modern UI"
+          "Sign-in with Spotify through OAuth 2.0",
+          "Top tracks and artists over time ranges you choose",
+          "Genre breakdown in amCharts 5 charts",
+          "Dashboard split into several views",
+          "Layout that adapts to phones"
         ]
       },
       "es": {
         "name": "MusyCharts",
-        "description": "Un dashboard de Spotify que construí para entender OAuth 2.0 de verdad. Terminé usando OAuth en mi siguiente trabajo - así que valió la pena.",
-        "longDescription": "MusyCharts conecta con la API de Spotify para extraer estadísticas personalizadas y mostrarlas con amCharts 5 en dashboards interactivos que revelan hábitos musicales y géneros predominantes. La aplicación permite a los usuarios autenticarse mediante OAuth 2.0, seleccionar rangos de tiempo y explorar sus tendencias de escucha a través de gráficos dinámicos y un diseño moderno y responsive. \n\n Es un proyecto personal desarrollado para aprender sobre integración de APIs, autenticación OAuth y visualización de datos en la web (y practicar con OAuth fue muy acertado ya que terminé trabajando con ello en mi siguiente trabajo). \n\n La decisión de usar Vue.js y Vuetify podría decir que se basó en su facilidad para construir interfaces reactivas y componentes modulares (aunque realmente no necesitas todo un framework para algo como esto, fue más para practicar), mientras que amCharts 5 lo elegí porque quería probar otra librería a parte de Charts.js y esta se veía bastante prometedora. \n\n El desarrollo comenzó con la configuración del entorno y maquetación de algunas vistas (en este caso no utilicé Figma y fui directamente al código), seguido por las pruebas e implementación de la autenticación OAuth 2.0. Luego se diseñaron y desarrollaron los dashboards utilizando amCharts 5 para representar visualmente los datos obtenidos. \n\n Tiempo después decidí hacer un re-diseño completo para hacer mas llamativa la interfaz y mejorar la experiencia de usuario, agregando nuevas visualizaciones y optimizando el rendimiento general de la aplicación.",
+        "description": "Un dashboard de Spotify que hice para entender OAuth 2.0 de verdad. Valió la pena: volví a usar OAuth en mi siguiente trabajo.",
+        "longDescription": "MusyCharts se conecta a la API de Spotify y muestra tus estadísticas de escucha en dashboards de amCharts 5: géneros más escuchados, hábitos y tendencias en los rangos de tiempo que elijas. Los usuarios inician sesión con OAuth 2.0.\n\nEs un proyecto personal para aprender integración de APIs, OAuth y visualización de datos en la web. Practicar OAuth salió bien, porque terminé trabajando con eso en mi siguiente trabajo.\n\nUsé Vue.js y Vuetify para tener interfaces reactivas y componentes modulares, aunque para algo tan pequeño no hace falta un framework completo. Fue para practicar. Elegí amCharts 5 porque quería probar otra librería además de Chart.js. No usé Figma y fui directo al código: primero el entorno y algunas vistas, luego OAuth y al final los dashboards.\n\nMás adelante rediseñé toda la interfaz, agregué visualizaciones nuevas y mejoré el rendimiento.",
         "client": "Proyecto personal",
         "category": "Visualización de datos",
         "technologies": "Vue.js, Vuetify, Spotify API, amCharts 5, OAuth 2.0",
         "features": [
-          "Autenticación OAuth 2.0 con Spotify",
-          "Top tracks y artistas por períodos personalizados",
-          "Visualización de géneros con gráficos dinámicos",
-          "Dashboard interactivo con múltiples vistas",
-          "Diseño responsive y moderno"
+          "Inicio de sesión con Spotify mediante OAuth 2.0",
+          "Top de canciones y artistas en los rangos de tiempo que elijas",
+          "Desglose de géneros en gráficos de amCharts 5",
+          "Dashboard dividido en varias vistas",
+          "Diseño que se adapta a teléfonos"
         ]
       }
     }
@@ -394,38 +443,36 @@ export const projectList: Project[] = [
     "translations": {
       "en": {
         "name": "Carmencita Management System",
-        "description": "Custom ERP for a coastal store where the owner had to be present for every sale because nobody knew the prices. Inventory, invoicing, HR and delivery routes.",
-        "longDescription": "Custom-developed ERP with interconnected modules: inventory, invoicing, payroll management, and delivery routes. The system includes an admin dashboard with sales and inventory reports. \n\n The project originated from a local store's need for a digital system that integrated all their daily operations into a single platform, as they previously managed inventory and invoicing manually. The client mentioned that not all salespeople knew the product prices, and he or the assistant manager always had to be present, leading to errors and delays. \n\n Vue.js was chosen for the frontend due to its ability to create reactive and dynamic user interfaces, while Laravel was selected for the backend for its robustness and ease of building secure RESTful APIs with Sanctum. MySQL was the chosen database for its performance and scalability, and TailwindCSS enabled rapid and responsive design. \n\n Development began with a detailed analysis of the client's business processes, with several recorded meetings that helped document the requirements, followed by creating interface prototypes in Figma, each presented and validated with the client. \n\n Implementation was carried out in phases, starting with the inventory module, followed by invoicing, HR, and finally the delivery route system (they needed to be able to register orders and then create routes by dates as it suited them best). \n\n During development, continuous testing was conducted with key business users to ensure the system met their needs and was adjusted based on their feedback. Finally, it was deployed locally in the store, and documentation and video tutorials were provided to the staff for effective use.",
+        "description": "A custom ERP for a coastal store whose owner had to be at every sale because not every seller knew the prices. It covers inventory, invoicing, HR and delivery routes.",
+        "longDescription": "A custom ERP with connected modules: inventory, invoicing, payroll and delivery routes, plus an admin dashboard with sales and inventory reports.\n\nThe store managed inventory and invoicing by hand. The owner told us not every salesperson knew the prices, so he or the assistant manager always had to be there, which caused errors and delays. They wanted all their daily operations in one system.\n\nThe frontend is Vue.js, the backend is Laravel with a REST API secured by Sanctum, the database is MySQL and the styling is TailwindCSS. We began by recording several meetings to document the business processes, then built Figma prototypes and validated each one with the client.\n\nThe modules went in phases: inventory, invoicing, HR, and last the delivery routes (they needed to register orders and then build routes by date, whichever way suited them). Key business users tested throughout. It was deployed locally in the store, and the staff got documentation and video tutorials.",
         "client": "\"Carmencita\" store & depot",
         "category": "Enterprise software",
         "technologies": "Vue.js, TailwindCSS, Laravel, MySQL, Redis",
         "features": [
-          "Inventory and stock management",
+          "Inventory and stock",
           "Point of sale with invoice printing",
-          "Automated payroll and HR management",
-          "Leave and permission management",
-          "Attendance marking",
-          "Delivery order management and route planning",
-          "Admin dashboard with reporting",
-          "Basic roles and permissions (the essentials)"
+          "Automatic payroll and HR",
+          "Leave, permissions and attendance marking",
+          "Delivery orders and route planning",
+          "Admin dashboard with reports",
+          "Basic roles and permissions, only what they needed"
         ]
       },
       "es": {
         "name": "Sistema de Gestión Carmencita",
-        "description": "ERP a medida para una tienda costera donde el dueño tenía que estar presente en cada venta porque nadie sabía los precios. Inventario, facturación, RRHH y rutas de entrega.",
-        "longDescription": "ERP desarrollado a medida con módulos conectados: inventario, facturación, gestión de planillas y rutas de entrega. El sistema incluye un panel administrativo con informes sobre ventas e inventario. \n\n El proyecto nació de la necesidad de una tienda local de contar con un sistema digital que integrara todas sus operaciones diarias en una sola plataforma, ya que anteriormente manejaban inventarios y facturación de forma manual, nos comentaba el cliente que incluso no todos los vendedores conocían los precios de los productos, y siempre tenía que estar él o la subgerente presentes, lo que generaba errores y retrasos. \n\n Se optó por usar Vue.js para el frontend debido a su capacidad para crear interfaces de usuario reactivas y dinámicas, mientras que Laravel se eligió para el backend por su robustez y facilidad para construir APIs RESTful seguras con Sanctum. MySQL fue la base de datos seleccionada por su rendimiento y escalabilidad, y TailwindCSS permitió un diseño rápido y responsivo. \n\n El desarrollo comenzó con un análisis detallado de los procesos comerciales del cliente, se llevaron acabo varias reuniones grabadas que sirvieron para documentar los requerimientos, seguido por la creación de prototipos de la interfaz en Figma, cada prototipo era presentado y validado con el cliente. \n\n La implementación se realizó en fases, comenzando con el módulo de inventario, seguido por facturación, RRHH y finalmente el sistema de rutas de entrega (ellos necesitaban poder registrar pedidos y luego armar rutas por fechas según mejor les convenía). \n\n Durante el desarrollo, se realizaron pruebas continuas con usuarios clave del negocio para asegurar que el sistema cumpliera con sus necesidades y se ajustara según su feedback. Finalmente, se desplegó de forma local en la tienda y se entregó documentación y videotutoriales al personal para su uso efectivo.",
+        "description": "Un ERP a medida para una tienda costera cuyo dueño tenía que estar en cada venta porque no todos los vendedores sabían los precios. Cubre inventario, facturación, RRHH y rutas de entrega.",
+        "longDescription": "Un ERP a medida con módulos conectados: inventario, facturación, planillas y rutas de entrega, más un panel administrativo con informes de ventas e inventario.\n\nLa tienda llevaba el inventario y la facturación a mano. El dueño nos contó que no todos los vendedores conocían los precios, así que siempre tenía que estar él o la subgerente, lo que causaba errores y retrasos. Querían todas sus operaciones diarias en un solo sistema.\n\nEl frontend es Vue.js, el backend es Laravel con una API REST protegida con Sanctum, la base de datos es MySQL y los estilos son TailwindCSS. Empezamos grabando varias reuniones para documentar los procesos del negocio, después hicimos prototipos en Figma y validamos cada uno con el cliente.\n\nLos módulos se entregaron por fases: inventario, facturación, RRHH y al final las rutas de entrega (necesitaban registrar pedidos y después armar rutas por fecha, como mejor les conviniera). Usuarios clave del negocio fueron probando todo el tiempo. Se desplegó de forma local en la tienda y al personal se le dio documentación y videotutoriales.",
         "client": "Tienda y Depósito \"Carmencita\"",
         "category": "Software empresarial",
         "technologies": "Vue.js, TailwindCSS, Laravel, MySQL",
         "features": [
-          "Inventario y manejo de stock",
+          "Inventario y stock",
           "Punto de venta con impresión de facturas",
-          "Planillas automáticas y gestión de RRHH",
-          "Gestión de permisos e incapacidades",
-          "Marcado de asistencia",
-          "Pedidos delivery y armado de rutas de entrega",
+          "Planillas automáticas y RRHH",
+          "Permisos, incapacidades y marcado de asistencia",
+          "Pedidos a domicilio y armado de rutas de entrega",
           "Panel administrativo con reportes",
-          "Roles y permisos básicos (lo que necesitaban)"
+          "Roles y permisos básicos, lo que necesitaban"
         ]
       }
     }

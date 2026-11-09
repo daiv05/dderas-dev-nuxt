@@ -1,60 +1,55 @@
 <template>
-  <article v-if="project" ref="root" class="case">
-    <NuxtLink :to="localePath('/work')" class="case__back mono">
+  <article v-if="project" class="case column">
+    <NuxtLink :to="localePath('/work')" class="case__back">
       <UiIcon name="arrow-left" :size="14" />
       {{ t('work.back') }}
     </NuxtLink>
 
     <header class="case__head">
-      <p class="case__eyebrow mono" data-reveal="line">{{ copy.category }}</p>
-      <h1 class="case__title" data-reveal="line">{{ copy.name }}</h1>
-      <p class="case__lead" data-reveal="line">{{ copy.description }}</p>
+      <h1 class="case__title">{{ copy.name }}</h1>
+      <p class="case__lead">{{ copy.description }}</p>
     </header>
 
-    <dl class="case__facts" data-reveal="line">
-      <div>
-        <dt class="mono">{{ t('work.client') }}</dt>
+    <dl class="case__facts">
+      <div class="case__fact">
+        <dt>{{ t('work.client') }}</dt>
         <dd>{{ copy.client }}</dd>
       </div>
-      <div>
-        <dt class="mono">{{ t('work.year') }}</dt>
-        <dd>{{ project.date }}</dd>
+      <div class="case__fact">
+        <dt>{{ t('work.year') }}</dt>
+        <dd class="num">{{ project.date }}</dd>
       </div>
-      <div v-if="project.metric">
-        <dt class="mono">{{ t('work.result') }}</dt>
-        <dd>
-          <span class="case__metric">{{ project.metric.value }}</span>
-          <span class="case__metric-label">{{ copy.metricLabel }}</span>
-        </dd>
+      <div v-if="project.metric" class="case__fact">
+        <dt>{{ t('work.result') }}</dt>
+        <dd><span class="num case__metric">{{ project.metric.value }}</span> {{ copy.metricLabel }}</dd>
       </div>
-      <div v-if="links.length">
-        <dt class="mono">{{ t('work.links') }}</dt>
+      <div v-if="links.length" class="case__fact">
+        <dt>{{ t('work.links') }}</dt>
         <dd class="case__links">
-          <UiButton v-for="link in links" :key="link.href" variant="outline" size="sm" :href="link.href">
-            {{ link.label }}
-            <UiIcon name="arrow-up-right" :size="14" />
-          </UiButton>
+          <a v-for="link in links" :key="link.href" :href="link.href" target="_blank" rel="noopener" class="prose-link">
+            {{ link.label }}<UiIcon name="arrow-up-right" :size="13" />
+          </a>
         </dd>
       </div>
     </dl>
 
-    <div class="case__rule" data-reveal="rule" aria-hidden="true"></div>
-
-    <div class="case__body">
-      <div class="case__story">
-        <p v-for="(paragraph, i) in paragraphs" :key="i" data-reveal="line">{{ paragraph }}</p>
-      </div>
-      <aside class="case__aside">
-        <h2 class="case__aside-title mono">{{ t('work.features') }}</h2>
-        <ul class="case__features">
-          <li v-for="feature in copy.features" :key="feature" data-reveal="line">{{ feature }}</li>
-        </ul>
-        <h2 class="case__aside-title mono">{{ t('work.stack') }}</h2>
-        <div class="case__tags">
-          <UiTag v-for="tag in project.tags" :key="tag">{{ tag }}</UiTag>
-        </div>
-      </aside>
+    <div class="case__story">
+      <p v-for="(paragraph, i) in paragraphs" :key="i">{{ paragraph }}</p>
     </div>
+
+    <section class="case__section">
+      <h2 class="section__title">{{ t('work.features') }}</h2>
+      <ul class="case__features">
+        <li v-for="feature in copy.features" :key="feature">{{ feature }}</li>
+      </ul>
+    </section>
+
+    <section class="case__section">
+      <h2 class="section__title">{{ t('work.stack') }}</h2>
+      <ul class="case__stack">
+        <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
+      </ul>
+    </section>
 
     <section v-if="images.length" class="case__gallery">
       <button
@@ -79,7 +74,6 @@ import { getProject } from '~/data/projects'
 const route = useRoute()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const root = ref<HTMLElement | null>(null)
 
 const project = getProject(String(route.params.slug))
 if (!project) {
@@ -112,7 +106,6 @@ const open = (src: string, i: number) => {
   viewer.open = true
 }
 
-useReveal(root)
 usePageSeo('work', {
   title: () => copy.value.name,
   description: () => copy.value.description,
@@ -121,17 +114,16 @@ usePageSeo('work', {
 
 <style scoped>
 .case {
-  max-width: var(--page-max-width);
-  margin: 0 auto;
-  padding: 2.5rem var(--gutter) 0;
+  padding-top: clamp(2rem, 5vw, 3rem);
 }
 
 .case__back {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   color: var(--muted);
+  transition: color var(--transition-fast);
 }
 
 .case__back:hover {
@@ -139,131 +131,103 @@ usePageSeo('work', {
 }
 
 .case__head {
-  margin-top: 2.5rem;
-  max-width: 48rem;
-}
-
-.case__eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  margin-top: 2rem;
 }
 
 .case__title {
-  font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+  font-size: clamp(2rem, 5vw, 2.75rem);
   letter-spacing: -0.03em;
-  line-height: 1;
-  margin: 0.75rem 0 1rem;
 }
 
 .case__lead {
-  font-size: 1.2rem;
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   color: var(--muted);
-  line-height: 1.5;
 }
 
 .case__facts {
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.case__fact {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1.5rem;
-  margin: 3rem 0 0;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
 }
 
-.case__facts dt {
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.case__fact dt {
   color: var(--muted);
-  margin-bottom: 0.4rem;
 }
 
-.case__facts dd {
+.case__fact dd {
   margin: 0;
 }
 
 .case__metric {
-  display: block;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--accent);
-}
-
-.case__metric-label {
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-weight: 500;
 }
 
 .case__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 1rem;
 }
 
-.case__rule {
-  height: 1px;
-  background: var(--ink);
-  margin: 3rem 0;
-}
-
-.case__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 4rem;
+.case__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
 }
 
 .case__story {
   display: grid;
-  gap: 1.25rem;
-  font-size: 1.08rem;
-  line-height: 1.7;
+  gap: 1.1rem;
+  margin-top: 2.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
 }
 
-.case__aside-title {
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 1rem;
-  font-weight: 500;
+.case__section {
+  margin-top: 3rem;
 }
 
 .case__features {
-  list-style: none;
-  margin: 0 0 2.5rem;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-}
-
-.case__features li {
-  position: relative;
+  margin: 0;
   padding-left: 1.1rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  list-style: disc;
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.6;
 }
 
-.case__features li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 0.5rem;
-  height: 1px;
-  background: var(--accent);
+.case__features li::marker {
+  color: var(--ink-35);
 }
 
-.case__tags {
+.case__stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case__stack li {
+  font-size: 0.875rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--ink-5);
 }
 
 .case__gallery {
-  margin-top: 4rem;
+  margin-top: 3rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
   gap: 1rem;
 }
 
@@ -284,17 +248,13 @@ usePageSeo('work', {
 }
 
 .case__shot:hover img {
-  transform: scale(1.02);
+  transform: scale(1.015);
 }
 
-.case__shot:focus-visible {
-  outline: 2px solid var(--accent);
-}
-
-@media (max-width: 900px) {
-  .case__body {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+@media (max-width: 560px) {
+  .case__fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
   }
 }
 </style>
