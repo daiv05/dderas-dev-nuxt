@@ -1,18 +1,19 @@
 <template>
-  <section id="experience" class="experience">
-    <SectionHeading index="03" :title="t('home.experience.title')" />
-    <ol class="experience__list">
-      <li v-for="entry in experienceList" :key="entry.id" class="experience__item" data-reveal="line">
-        <span class="experience__dates mono">{{ range(entry.start, entry.end) }}</span>
-        <div>
-          <h3 class="experience__role">{{ entry.translations[lang].role }}</h3>
-          <p class="experience__org">{{ entry.translations[lang].org }}</p>
-          <ul class="experience__bullets">
-            <li v-for="bullet in entry.translations[lang].bullets" :key="bullet">{{ bullet }}</li>
-          </ul>
+  <section id="experience" class="section">
+    <h2 class="section__title">{{ t('home.experience.title') }}</h2>
+    <ul class="row-list">
+      <li v-for="entry in experienceList" :key="entry.id" class="job">
+        <div class="job__head">
+          <span class="job__role">{{ entry.translations[lang].role }}</span>
+          <span class="job__dates num">{{ range(entry.start, entry.end) }}</span>
         </div>
+        <p class="job__org">{{ entry.translations[lang].org }}</p>
+        <ul v-if="entry.translations[lang].bullets.length > 1" class="job__bullets">
+          <li v-for="bullet in entry.translations[lang].bullets" :key="bullet">{{ bullet }}</li>
+        </ul>
+        <p v-else class="job__summary">{{ entry.translations[lang].bullets[0] }}</p>
       </li>
-    </ol>
+    </ul>
   </section>
 </template>
 
@@ -26,74 +27,53 @@ const lang = computed(() => (locale.value === 'es' ? 'es' : 'en'))
 const range = (start: string, end: string | null) => {
   const from = start.slice(0, 4)
   const to = end ? end.slice(0, 4) : t('home.experience.present')
-  return from === to ? from : `${from} — ${to}`
+  return from === to ? from : `${from} – ${to}`
 }
 </script>
 
 <style scoped>
-.experience {
-  padding-top: var(--section-gap);
+.job {
+  padding: 1.1rem 0;
 }
 
-.experience__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.job__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
 }
 
-.experience__item {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 1.5rem;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--rule);
+.job__role {
+  font-weight: 500;
 }
 
-.experience__dates {
-  font-size: 0.75rem;
+.job__dates {
   color: var(--muted);
-  padding-top: 0.4rem;
+  white-space: nowrap;
 }
 
-.experience__role {
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.experience__org {
+.job__org {
   color: var(--muted);
-  margin-top: 0.15rem;
+  font-size: 0.9375rem;
 }
 
-.experience__bullets {
-  list-style: none;
-  margin: 0.9rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.5rem;
-  max-width: 46rem;
-}
-
-.experience__bullets li {
-  position: relative;
+.job__bullets {
+  margin: 0.75rem 0 0;
   padding-left: 1.1rem;
-  line-height: 1.55;
+  list-style: disc;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-.experience__bullets li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 0.5rem;
-  height: 1px;
-  background: var(--accent);
+.job__bullets li::marker {
+  color: var(--ink-35);
 }
 
-@media (max-width: 760px) {
-  .experience__item {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
+.job__summary {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 </style>

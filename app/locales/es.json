@@ -19,10 +19,10 @@
       "es": "ES"
     },
     "items": {
-      "work": "trabajo",
-      "experience": "experiencia",
-      "writing": "escritura",
-      "resources": "recursos",
+      "work": "Proyectos",
+      "experience": "Experiencia",
+      "writing": "Blog",
+      "resources": "Recursos",
       "blog": "Blog"
     },
     "backToMain": "Portafolio",
@@ -83,7 +83,7 @@
     "siteName": "DDeras",
     "twitterHandle": "",
     "defaults": {
-      "title": "Ingeniero de Software — Agentes de IA, LLM y RAG",
+      "title": "Ingeniero de Software | Agentes de IA, LLM y RAG",
       "description": "David Deras construye agentes de IA, pipelines de generación aumentada por recuperación y las plataformas full stack que los ejecutan. Casos de estudio, experiencia y escritura técnica sobre machine learning.",
       "keywords": [
         "David Deras",
@@ -109,11 +109,11 @@
       ],
       "author": "David Deras",
       "ogImage": "/punpun_OG.webp",
-      "ogImageAlt": "David Deras — agentes de IA, LLM y RAG"
+      "ogImageAlt": "David Deras | agentes de IA, LLM y RAG"
     },
     "pages": {
       "home": {
-        "title": "Ingeniero de Software — Agentes de IA, LLM y RAG",
+        "title": "Ingeniero de Software | Agentes de IA, LLM y RAG",
         "description": "David Deras construye agentes de IA, pipelines de generación aumentada por recuperación y las plataformas full stack que los ejecutan. Casos de estudio, experiencia y escritura técnica sobre machine learning.",
         "keywords": [
           "David Deras",
@@ -289,101 +289,66 @@
   },
   "footer": {
     "role": "Ingeniero de Software · agentes de IA, LLM y RAG",
-    "label": "Enlaces del pie de página"
+    "label": "Enlaces del pie de página",
+    "email": "Correo"
   },
   "home": {
-    "hero": {
-      "eyebrow": "Ingeniero de Software · San Salvador, El Salvador",
-      "title": "Construyo agentes de IA y sistemas RAG",
-      "titleAccent": "que llegan a producción.",
-      "lead": "Harness de agentes, pipelines de recuperación y las plataformas full stack que los ejecutan, para servicios del sector público. Actualmente curso una especialización en Machine Learning.",
-      "cta": "Escríbeme",
-      "linkedin": "LinkedIn",
-      "github": "GitHub",
-      "queryNote": "Es una búsqueda real por similitud sobre embeddings de mi trabajo."
-    },
     "build": {
-      "title": "Qué construyo",
-      "note": "la cámara viaja a cada cúmulo mientras haces scroll",
       "clusters": {
         "agents": {
-          "title": "Harness de agentes",
-          "body": "Runtimes con skills administrables, registros de herramientas, hooks de ciclo de vida y clientes MCP, con ejecuciones en cola, guardrails y traspaso a humanos.",
-          "evidence": [
-            "MCP",
-            "Tool calling",
-            "Claude · Gemini",
-            "Guardrails"
-          ],
           "tag": "Agentes"
         },
         "rag": {
-          "title": "Sistemas de recuperación",
-          "body": "Fragmentación de documentos con Docling, embeddings indexados con HNSW en pgvector y búsqueda híbrida semántica y de texto completo.",
-          "evidence": [
-            "Docling",
-            "pgvector",
-            "Búsqueda híbrida",
-            "FastAPI"
-          ],
           "tag": "RAG"
         },
         "ml": {
-          "title": "ML aplicado",
-          "body": "Visión por computadora con evaluación honesta: particiones agrupadas por fuente, auditorías de equidad y modelos int8 que corren offline en un teléfono.",
-          "evidence": [
-            "PyTorch",
-            "TFLite int8",
-            "Optuna",
-            "Detección OOD"
-          ],
           "tag": "ML"
         },
         "fullstack": {
-          "title": "Plataformas",
-          "body": "Servicios en Laravel, Node.js y Vue 3 sobre Google Cloud, preparados para miles de interacciones en web, Telegram y WhatsApp.",
-          "evidence": [
-            "Laravel",
-            "Vue 3",
-            "Cloud Run",
-            "Pub/Sub"
-          ],
           "tag": "Full stack"
         }
       }
     },
     "work": {
-      "title": "Trabajo seleccionado",
-      "all": "Todo el trabajo",
-      "caseStudy": "Caso de estudio"
+      "title": "Proyectos",
+      "all": "Todos los proyectos"
     },
     "experience": {
       "title": "Experiencia",
       "present": "hoy"
     },
     "writing": {
-      "title": "Escritura",
+      "title": "Blog",
       "all": "Todos los artículos"
     },
     "contact": {
-      "title": "Construyamos algo",
-      "titleAccent": "útil.",
-      "lead": "Abierto a roles construyendo agentes LLM, sistemas RAG y machine learning aplicado."
+      "title": "Contacto",
+      "lead": "Busco trabajo en aplicaciones con LLM y machine learning aplicado, en remoto o en El Salvador. El correo es la forma más rápida de contactarme."
     },
     "space": {
-      "legend": "Cúmulos del espacio de embeddings"
+      "title": "Este sitio, como embeddings",
+      "caption": "Cada punto es un fragmento de texto de este sitio, convertido en embedding con all-MiniLM-L6-v2 y proyectado en 3D con UMAP. Elige una consulta para ver sus vecinos más cercanos o arrastra la nube para girarla.",
+      "legend": "Cúmulos en el espacio de embeddings"
     },
     "query": {
       "label": "Busca en mi trabajo por significado",
       "placeholder": "pregunta algo…",
       "results": "Vecinos más cercanos",
-      "suggested": "Consultas sugeridas"
+      "suggested": "Consultas sugeridas",
+      "count": "{n} más cercanos",
+      "score": "Similitud coseno"
+    },
+    "intro": {
+      "role": "Ingeniero de software en San Salvador, El Salvador",
+      "bio": "Soy ingeniero de software en la Secretaría de Innovación de El Salvador. La mayor parte de mi trabajo son asistentes con LLM para servicios públicos y los sistemas de recuperación que los alimentan, además de las apps en Laravel y Vue donde viven.",
+      "bio2": "También estoy cursando una especialización en Machine Learning. Mi proyecto ahí, {doctorMaiz}, diagnostica enfermedades de la hoja del maíz con una sola foto, sin conexión y en el teléfono.",
+      "cta": "Escríbeme"
     }
   },
   "work": {
     "eyebrow": "Archivo",
     "title": "Trabajo",
-    "lead": "Sistemas, productos y experimentos, desde IA en el borde en un teléfono hasta plataformas del sector público.",
+    "lead": "Cosas que he construido en el trabajo, en la universidad y por mi cuenta.",
     "back": "Todo el trabajo",
     "client": "Contexto",
     "year": "Año",

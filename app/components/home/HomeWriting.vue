@@ -1,21 +1,15 @@
 <template>
-  <section id="writing" class="writing">
-    <SectionHeading index="04" :title="t('home.writing.title')" />
-    <div class="writing__grid">
-      <NuxtLink
-        v-for="post in latest"
-        :key="post.slug"
-        :to="localePath(`/blog/${post.slug}`)"
-        :prefetch="false"
-        class="writing__post"
-        data-reveal="line"
-      >
-        <span class="writing__title">{{ post.title }}</span>
-        <span v-if="post.summary" class="writing__summary">{{ post.summary }}</span>
-        <span class="writing__meta mono">{{ post.tags?.[0] ?? 'ml' }}</span>
-      </NuxtLink>
-    </div>
-    <NuxtLink :to="localePath('/blog')" class="writing__all mono" data-reveal="line">
+  <section id="writing" class="section">
+    <h2 class="section__title">{{ t('home.writing.title') }}</h2>
+    <ul class="row-list">
+      <li v-for="post in latest" :key="post.slug">
+        <NuxtLink :to="localePath(`/blog/${post.slug}`)" :prefetch="false" class="post">
+          <span class="post__title">{{ post.title }}</span>
+          <time class="post__date num" :datetime="post.date">{{ formatDate(post.date) }}</time>
+        </NuxtLink>
+      </li>
+    </ul>
+    <NuxtLink :to="localePath('/blog')" class="section-more">
       {{ t('home.writing.all') }}
       <UiIcon name="arrow-right" :size="14" />
     </NuxtLink>
@@ -32,69 +26,36 @@ const { data: latest } = await useAsyncData(() => `home-writing-${locale.value}`
   transform: (posts) =>
     posts
       .filter((p) => p.slug)
-      .slice(0, 3)
-      .map((p) => ({ slug: p.slug, title: p.title, summary: p.summary, tags: p.tags?.slice(0, 1) })),
+      .slice(0, 5)
+      .map((p) => ({ slug: p.slug, title: p.title, date: p.date })),
 })
+
+const formatDate = (value: string) => {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  return date.toLocaleDateString(locale.value === 'es' ? 'es-SV' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
 </script>
 
 <style scoped>
-.writing {
-  padding-top: var(--section-gap);
-}
-
-.writing__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
-.writing__post {
+.post {
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  border-top: 2px solid var(--ink);
-  padding-top: 0.9rem;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
 }
 
-.writing__title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.3;
+.post__title {
   transition: color var(--transition-fast);
 }
 
-.writing__post:hover .writing__title {
+.post:hover .post__title {
   color: var(--accent);
 }
 
-.writing__summary {
-  font-size: 0.9rem;
+.post__date {
   color: var(--muted);
-}
-
-.writing__meta {
-  font-size: 0.65rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.writing__all {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 1.5rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.writing__all:hover {
-  color: var(--accent);
-}
-
-@media (max-width: 900px) {
-  .writing__grid {
-    grid-template-columns: 1fr;
-  }
+  white-space: nowrap;
 }
 </style>

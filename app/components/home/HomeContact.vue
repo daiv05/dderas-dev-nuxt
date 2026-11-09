@@ -1,27 +1,20 @@
 <template>
-  <section id="contact" class="contact">
-    <div class="contact__rule" data-reveal="rule" aria-hidden="true"></div>
-    <div class="contact__inner">
-      <div>
-        <h2 class="contact__title" data-reveal="line">
-          {{ t('home.contact.title') }} <em>{{ t('home.contact.titleAccent') }}</em>
-        </h2>
-        <p class="contact__lead" data-reveal="line">{{ t('home.contact.lead') }}</p>
-      </div>
-      <div class="contact__links" data-reveal="line">
-        <UiButton variant="solid" :href="`mailto:${contactInfo.email}`">
-          <UiIcon name="mail" :size="16" />
-          {{ contactInfo.email }}
-        </UiButton>
-        <UiButton variant="outline" :href="contactInfo.socials.linkedin">
-          <UiIcon name="linkedin" :size="16" />
-          LinkedIn
-        </UiButton>
-        <UiButton variant="outline" :href="contactInfo.socials.github">
-          <UiIcon name="github" :size="16" />
-          GitHub
-        </UiButton>
-      </div>
+  <section id="contact" class="section contact">
+    <h2 class="section__title">{{ t('home.contact.title') }}</h2>
+    <p class="contact__lead">{{ t('home.contact.lead') }}</p>
+    <div class="contact__actions">
+      <UiButton variant="solid" :href="`mailto:${contactInfo.email}`">
+        <UiIcon name="mail" :size="16" />
+        {{ t('home.intro.cta') }}
+      </UiButton>
+      <UiButton variant="ghost" :href="contactInfo.socials.linkedin">
+        <UiIcon name="linkedin" :size="16" />
+        LinkedIn
+      </UiButton>
+      <UiButton variant="ghost" :href="contactInfo.socials.github">
+        <UiIcon name="github" :size="16" />
+        GitHub
+      </UiButton>
     </div>
   </section>
 </template>
@@ -33,45 +26,15 @@ const { t } = useI18n()
 </script>
 
 <style scoped>
-.contact {
-  padding-top: var(--section-gap);
-}
-
-.contact__rule {
-  height: 1px;
-  background: var(--ink);
-  margin-bottom: 2.5rem;
-}
-
-.contact__inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 2rem;
-}
-
-.contact__title {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-}
-
-.contact__title em {
-  font-weight: 400;
-  color: var(--accent);
-}
-
 .contact__lead {
-  color: var(--muted);
-  margin-top: 0.75rem;
-  max-width: 30rem;
+  max-width: var(--reading-width);
+  line-height: 1.7;
 }
 
-.contact__links {
+.contact__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.25rem 0.5rem;
+  margin-top: 1.5rem;
 }
 </style>

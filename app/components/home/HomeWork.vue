@@ -1,30 +1,29 @@
 <template>
-  <section id="work" class="work">
-    <SectionHeading index="02" :title="t('home.work.title')" />
-    <div class="work__grid">
-      <NuxtLink
-        v-for="(project, i) in featured"
-        :key="project.id"
-        :to="localePath(`/work/${project.id}`)"
-        class="work__card"
-        :class="{ 'work__card--lead': i === 0 }"
-        data-reveal="line"
-      >
-        <div>
-          <h3 class="work__name">{{ project.translations[lang].name }}</h3>
-          <p class="work__meta mono">{{ project.translations[lang].category }}</p>
-        </div>
-        <div v-if="project.metric">
-          <p class="work__metric" data-reveal="count">{{ project.metric.value }}</p>
-          <p class="work__metric-label">{{ project.translations[lang].metricLabel }}</p>
-        </div>
-        <span class="work__cta mono">
-          {{ t('home.work.caseStudy') }}
-          <UiIcon name="arrow-right" :size="14" />
-        </span>
-      </NuxtLink>
-    </div>
-    <NuxtLink :to="localePath('/work')" class="work__all mono" data-reveal="line">
+  <section id="work" class="section">
+    <h2 class="section__title">{{ t('home.work.title') }}</h2>
+    <ul class="row-list" @mouseleave="focus(null)">
+      <li v-for="project in featured" :key="project.id">
+        <NuxtLink
+          :to="localePath(`/work/${project.id}`)"
+          class="project"
+          @mouseenter="focus(project.cluster)"
+          @focus="focus(project.cluster)"
+          @blur="focus(null)"
+        >
+          <span class="project__main">
+            <span class="project__name">{{ project.translations[lang].name }}</span>
+            <span class="project__desc">{{ summary(project) }}</span>
+          </span>
+          <span v-if="project.metric" class="project__metric">
+            <span class="project__metric-value" :class="{ num: /\d/.test(project.metric.value) }">{{ project.metric.value }}</span>
+            <span class="project__metric-label">{{ shortLabel(project) }}</span>
+            <span v-if="project.translations[lang].metricNote" class="project__metric-label">{{ project.translations[lang].metricNote }}</span>
+          </span>
+          <UiIcon name="arrow-right" :size="16" class="project__arrow" />
+        </NuxtLink>
+      </li>
+    </ul>
+    <NuxtLink :to="localePath('/work')" class="section-more">
       {{ t('home.work.all') }}
       <UiIcon name="arrow-right" :size="14" />
     </NuxtLink>
@@ -32,113 +31,100 @@
 </template>
 
 <script setup lang="ts">
+import type { Project, ProjectCluster } from '~/data/projects'
 import { projectList } from '~/data/projects'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
+const { activeCluster } = useEmbeddingSpace()
 
 const lang = computed(() => (locale.value === 'es' ? 'es' : 'en'))
 const featured = projectList.filter((p) => p.featured)
+
+const summary = (project: Project) => project.translations[lang.value].category
+const shortLabel = (project: Project) => project.translations[lang.value].metricLabel?.split('·')[0]?.trim() ?? ''
+
+const focus = (cluster: ProjectCluster | null) => {
+  activeCluster.value = cluster
+}
 </script>
 
 <style scoped>
-.work {
-  padding-top: var(--section-gap);
-}
-
-.work__grid {
+.project {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
+  align-items: center;
   gap: 1rem;
+  padding: 1rem 0;
 }
 
-.work__card {
-  position: relative;
+.project__main {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  min-height: 15rem;
-  padding: 1.25rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-md);
-  background: var(--paper);
-  transition: border-color var(--transition-base), transform var(--transition-base);
+  gap: 0.15rem;
+  min-width: 0;
 }
 
-.work__card:hover {
-  border-color: var(--ink-35);
-  transform: translateY(-2px);
+.project__name {
+  font-weight: 500;
+  transition: color var(--transition-fast);
 }
 
-.work__card:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.work__name {
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.work__meta {
-  font-size: 0.7rem;
+.project__desc {
   color: var(--muted);
-  margin-top: 0.3rem;
+  font-size: 0.9375rem;
 }
 
-.work__metric {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--accent);
-  letter-spacing: -0.02em;
+.project__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
 }
 
-.work__card--lead .work__metric {
-  font-size: clamp(2.6rem, 5vw, 3.6rem);
+.project__metric-value {
+  font-weight: 500;
 }
 
-.work__metric-label {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-top: 0.4rem;
-}
-
-.work__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.7rem;
-  color: var(--muted);
-  transition: color var(--transition-fast), gap var(--transition-fast);
-}
-
-.work__card:hover .work__cta {
-  color: var(--accent);
-  gap: 0.6rem;
-}
-
-.work__all {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 1.5rem;
-  font-size: 0.8rem;
+.project__metric-label {
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
-.work__all:hover {
+.project__arrow {
+  color: var(--muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+}
+
+.project:hover .project__name,
+.project:focus-visible .project__name {
   color: var(--accent);
 }
 
-@media (max-width: 900px) {
-  .work__grid {
-    grid-template-columns: 1fr;
+.project:hover .project__arrow,
+.project:focus-visible .project__arrow {
+  opacity: 1;
+  transform: none;
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .work__card {
-    min-height: 0;
+  .project__metric {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    text-align: left;
+  }
+
+  .project__arrow {
+    display: none;
   }
 }
 </style>

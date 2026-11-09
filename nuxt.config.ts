@@ -75,12 +75,11 @@ export default defineNuxtConfig({
     },
     families: [
       {
-        name: 'Fraunces',
-        weights: [400, 600, 700],
-        styles: ['normal', 'italic'],
+        name: 'Geist',
+        weights: [400, 500, 600],
       },
       {
-        name: 'JetBrains Mono',
+        name: 'Geist Mono',
         weights: [400, 500],
       },
     ],

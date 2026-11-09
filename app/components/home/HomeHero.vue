@@ -1,26 +1,26 @@
 <template>
-  <section class="hero">
-    <div class="hero__copy">
-      <p class="hero__eyebrow mono" data-reveal="line">{{ t('home.hero.eyebrow') }}</p>
-      <h1 class="hero__title" data-reveal="line">
-        {{ t('home.hero.title') }} <em>{{ t('home.hero.titleAccent') }}</em>
-      </h1>
-      <p class="hero__lead" data-reveal="line">{{ t('home.hero.lead') }}</p>
-      <div class="hero__ctas" data-reveal="line">
-        <UiButton variant="solid" :href="`mailto:${contactInfo.email}`">{{ t('home.hero.cta') }}</UiButton>
-        <UiButton variant="outline" :href="contactInfo.socials.linkedin">
-          <UiIcon name="linkedin" :size="16" />
-          {{ t('home.hero.linkedin') }}
-        </UiButton>
-        <UiButton variant="outline" :href="contactInfo.socials.github">
-          <UiIcon name="github" :size="16" />
-          {{ t('home.hero.github') }}
-        </UiButton>
-      </div>
-      <div class="hero__query" data-reveal="line">
-        <QueryConsole autoplay />
-        <p class="hero__query-note mono">{{ t('home.hero.queryNote') }}</p>
-      </div>
+  <section class="intro column">
+    <h1 class="intro__name">David Deras</h1>
+    <p class="intro__role">{{ t('home.intro.role') }}</p>
+    <p class="intro__bio">{{ t('home.intro.bio') }}</p>
+    <i18n-t keypath="home.intro.bio2" tag="p" class="intro__bio" scope="global">
+      <template #doctorMaiz>
+        <NuxtLink :to="localePath('/work/doctormaiz')" class="prose-link">DoctorMaiz</NuxtLink>
+      </template>
+    </i18n-t>
+    <div class="intro__actions">
+      <UiButton variant="solid" :href="`mailto:${contactInfo.email}`">
+        <UiIcon name="mail" :size="16" />
+        {{ t('home.intro.cta') }}
+      </UiButton>
+      <UiButton variant="ghost" :href="contactInfo.socials.linkedin">
+        <UiIcon name="linkedin" :size="16" />
+        LinkedIn
+      </UiButton>
+      <UiButton variant="ghost" :href="contactInfo.socials.github">
+        <UiIcon name="github" :size="16" />
+        GitHub
+      </UiButton>
     </div>
   </section>
 </template>
@@ -29,62 +29,38 @@
 import { contactInfo } from '~/data/contact'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 </script>
 
 <style scoped>
-.hero {
-  min-height: calc(100vh - var(--nav-height));
-  display: flex;
-  align-items: center;
-  padding: 3rem 0 4rem;
-}
-
-.hero__copy {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-width: 0;
-  max-width: 36rem;
-}
-
-.hero__eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.hero__title {
-  font-size: clamp(2.2rem, 6vw, 4.4rem);
-  overflow-wrap: break-word;
-  line-height: 1;
+.intro__name {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
   letter-spacing: -0.03em;
-  margin: 1rem 0 1.25rem;
-  font-weight: 700;
+  line-height: 1.05;
 }
 
-.hero__title em {
-  font-weight: 400;
-  color: var(--accent);
-}
-
-.hero__lead {
-  font-size: 1.1rem;
-  line-height: 1.55;
+.intro__role {
+  margin-top: 0.4rem;
   color: var(--muted);
-  max-width: 32rem;
+  font-size: 1.0625rem;
 }
 
-.hero__ctas {
+.intro__bio {
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: var(--reading-width);
+}
+
+.intro__bio + .intro__bio {
+  margin-top: 1rem;
+}
+
+.intro__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 1.75rem 0 2.5rem;
-}
-
-.hero__query-note {
-  font-size: 0.65rem;
-  color: var(--muted);
-  margin-top: 0.6rem;
+  gap: 0.25rem 0.5rem;
+  margin-top: 2rem;
 }
 </style>

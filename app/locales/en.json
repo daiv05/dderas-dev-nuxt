@@ -19,10 +19,10 @@
       "es": "ES"
     },
     "items": {
-      "work": "work",
-      "experience": "experience",
-      "writing": "writing",
-      "resources": "resources",
+      "work": "Work",
+      "experience": "Experience",
+      "writing": "Blog",
+      "resources": "Resources",
       "blog": "Blog"
     },
     "backToMain": "Portfolio",
@@ -83,7 +83,7 @@
     "siteName": "DDeras",
     "twitterHandle": "",
     "defaults": {
-      "title": "Software Engineer — AI Agents, LLM & RAG Systems",
+      "title": "Software Engineer | AI Agents, LLM & RAG Systems",
       "description": "David Deras builds AI agents, retrieval-augmented generation pipelines and the full-stack platforms that run them. Case studies, experience and technical writing on machine learning.",
       "keywords": [
         "David Deras",
@@ -109,11 +109,11 @@
       ],
       "author": "David Deras",
       "ogImage": "/punpun_OG.webp",
-      "ogImageAlt": "David Deras — AI agents, LLM and RAG systems"
+      "ogImageAlt": "David Deras | AI agents, LLM and RAG systems"
     },
     "pages": {
       "home": {
-        "title": "Software Engineer — AI Agents, LLM & RAG Systems",
+        "title": "Software Engineer | AI Agents, LLM & RAG Systems",
         "description": "David Deras builds AI agents, retrieval-augmented generation pipelines and the full-stack platforms that run them. Case studies, experience and technical writing on machine learning.",
         "keywords": [
           "David Deras",
@@ -289,101 +289,66 @@
   },
   "footer": {
     "role": "Software Engineer · AI agents, LLM & RAG systems",
-    "label": "Footer links"
+    "label": "Footer links",
+    "email": "Email"
   },
   "home": {
-    "hero": {
-      "eyebrow": "Software Engineer · San Salvador, El Salvador",
-      "title": "I build AI agents and RAG systems",
-      "titleAccent": "that ship.",
-      "lead": "Agent harnesses, retrieval pipelines and the full-stack platforms that run them, for public-sector services. Currently pursuing a Machine Learning specialization.",
-      "cta": "Get in touch",
-      "linkedin": "LinkedIn",
-      "github": "GitHub",
-      "queryNote": "This is a real similarity search over embeddings of my work."
-    },
     "build": {
-      "title": "What I build",
-      "note": "the camera travels to each cluster as you scroll",
       "clusters": {
         "agents": {
-          "title": "Agent harnesses",
-          "body": "Runtimes with administrable skills, tool registries, lifecycle hooks and MCP clients, with queued executions, guardrails and human handoff.",
-          "evidence": [
-            "MCP",
-            "Tool calling",
-            "Claude · Gemini",
-            "Guardrails"
-          ],
           "tag": "Agents"
         },
         "rag": {
-          "title": "Retrieval systems",
-          "body": "Layout-aware chunking with Docling, embeddings indexed with HNSW in pgvector, and hybrid semantic and full-text search.",
-          "evidence": [
-            "Docling",
-            "pgvector",
-            "Hybrid search",
-            "FastAPI"
-          ],
           "tag": "RAG"
         },
         "ml": {
-          "title": "Applied ML",
-          "body": "Computer vision with honest evaluation: source-grouped splits, fairness audits and int8 models running offline on a phone.",
-          "evidence": [
-            "PyTorch",
-            "TFLite int8",
-            "Optuna",
-            "OOD detection"
-          ],
           "tag": "ML"
         },
         "fullstack": {
-          "title": "Platforms",
-          "body": "Laravel, Node.js and Vue 3 services on Google Cloud, built for thousands of interactions across web, Telegram and WhatsApp.",
-          "evidence": [
-            "Laravel",
-            "Vue 3",
-            "Cloud Run",
-            "Pub/Sub"
-          ],
           "tag": "Full stack"
         }
       }
     },
     "work": {
-      "title": "Selected work",
-      "all": "All work",
-      "caseStudy": "Case study"
+      "title": "Work",
+      "all": "All projects"
     },
     "experience": {
       "title": "Experience",
       "present": "now"
     },
     "writing": {
-      "title": "Writing",
+      "title": "Blog",
       "all": "All articles"
     },
     "contact": {
-      "title": "Let's build something",
-      "titleAccent": "useful.",
-      "lead": "Open to roles building LLM agents, RAG systems and applied machine learning."
+      "title": "Contact",
+      "lead": "I'm looking for work on LLM applications and applied machine learning, remote or in El Salvador. Email is the quickest way to reach me."
     },
     "space": {
+      "title": "This site, as embeddings",
+      "caption": "Each dot is a piece of text from this site, embedded with all-MiniLM-L6-v2 and projected to 3D with UMAP. Pick a query to see its nearest neighbors, or drag the cloud to turn it.",
       "legend": "Clusters in the embedding space"
     },
     "query": {
       "label": "Search my work by meaning",
       "placeholder": "ask something…",
       "results": "Nearest neighbors",
-      "suggested": "Suggested queries"
+      "suggested": "Suggested queries",
+      "count": "{n} nearest",
+      "score": "Cosine similarity"
+    },
+    "intro": {
+      "role": "Software engineer in San Salvador, El Salvador",
+      "bio": "I'm a software engineer at El Salvador's Secretaría de Innovación. Most of my work is LLM assistants for public services and the retrieval systems behind them, plus the Laravel and Vue apps they run in.",
+      "bio2": "I'm also pursuing a Machine Learning specialization. My project there, {doctorMaiz}, diagnoses maize leaf diseases from a single photo, offline on a phone.",
+      "cta": "Email me"
     }
   },
   "work": {
     "eyebrow": "Archive",
     "title": "Work",
-    "lead": "Systems, products and experiments, from edge AI on a phone to public-sector platforms.",
+    "lead": "Things I've built at work, at university and on my own.",
     "back": "All work",
     "client": "Context",
     "year": "Year",
