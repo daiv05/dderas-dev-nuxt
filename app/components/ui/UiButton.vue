@@ -50,11 +50,11 @@ const classes = computed(() => [
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.01em;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
   line-height: 1;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink);
@@ -68,12 +68,12 @@ const classes = computed(() => [
 }
 
 .ui-btn--md {
-  padding: 0.75rem 1.1rem;
+  padding: 0.7rem 1rem;
 }
 
 .ui-btn--sm {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.75rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.875rem;
 }
 
 .ui-btn--icon.ui-btn--md {
@@ -95,7 +95,7 @@ const classes = computed(() => [
 }
 
 .ui-btn--outline {
-  border-color: var(--ink-35);
+  border-color: var(--rule);
 }
 
 .ui-btn--outline:hover {
@@ -103,12 +103,17 @@ const classes = computed(() => [
   background: var(--ink-5);
 }
 
+.ui-btn--ghost {
+  color: var(--muted);
+}
+
 .ui-btn--ghost:hover {
   background: var(--ink-5);
+  color: var(--ink);
 }
 
 .ui-btn:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .ui-btn:focus-visible {
@@ -119,5 +124,12 @@ const classes = computed(() => [
 .ui-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+
+@media (max-width: 420px) {
+  .ui-btn--md.ui-btn--ghost {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
 }
 </style>

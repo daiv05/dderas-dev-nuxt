@@ -1,11 +1,9 @@
 <template>
   <header class="site-nav" :class="{ 'site-nav--scrolled': scrolled }">
     <div class="site-nav__inner">
-      <NuxtLink :to="localePath('/')" class="site-nav__brand mono" @click="open = false">
-        dderas<span class="site-nav__dot">.</span>dev
-      </NuxtLink>
+      <NuxtLink :to="localePath('/')" class="site-nav__brand" @click="open = false">DDeras</NuxtLink>
 
-      <nav class="site-nav__links mono" :aria-label="t('navigation.label')">
+      <nav class="site-nav__links" :aria-label="t('navigation.label')">
         <NuxtLink
           v-for="item in items"
           :key="item.key"
@@ -38,17 +36,16 @@
     <div v-if="open" class="site-nav__panel">
       <nav class="site-nav__panel-links" :aria-label="t('navigation.label')">
         <NuxtLink
-          v-for="(item, i) in items"
+          v-for="item in items"
           :key="item.key"
           :to="item.to"
           class="site-nav__panel-link"
           @click="open = false"
         >
-          <span class="mono site-nav__panel-index">{{ String(i + 1).padStart(2, '0') }}</span>
           {{ t(`navigation.items.${item.key}`) }}
         </NuxtLink>
       </nav>
-      <div class="site-nav__panel-foot mono">
+      <div class="site-nav__panel-foot">
         <LocaleToggle />
         <a :href="`mailto:${contactInfo.email}`">{{ contactInfo.email }}</a>
       </div>
@@ -113,9 +110,9 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition-base);
 }
@@ -125,7 +122,7 @@ onBeforeUnmount(() => {
 }
 
 .site-nav__inner {
-  max-width: var(--page-max-width);
+  max-width: calc(var(--wide) + var(--gutter) * 2);
   margin: 0 auto;
   height: var(--nav-height);
   padding: 0 var(--gutter);
@@ -135,20 +132,16 @@ onBeforeUnmount(() => {
 }
 
 .site-nav__brand {
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
-}
-
-.site-nav__dot {
-  color: var(--accent);
 }
 
 .site-nav__links {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
-  font-size: 0.8rem;
+  gap: 1.5rem;
+  font-size: 0.9375rem;
 }
 
 .site-nav__link {
@@ -213,23 +206,18 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: baseline;
   gap: 1rem;
-  font-size: 2rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 500;
   padding: 0.9rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
-.site-nav__panel-index {
-  font-size: 0.75rem;
-  color: var(--accent);
-  font-weight: 400;
-}
 
 .site-nav__panel-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   color: var(--muted);
 }
 
