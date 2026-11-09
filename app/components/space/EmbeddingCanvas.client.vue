@@ -33,8 +33,8 @@ const emit = defineEmits<{ error: [] }>()
 const host = ref<HTMLElement | null>(null)
 const { space, centroids, activeCluster, activeQuery, highlighted } = useEmbeddingSpace()
 
-const CAMERA_Z = 2.1
-const FOCUS_Z = 1.3
+const FIT_PADDING = 1.08
+const FOCUS_RATIO = 0.72
 const AUTO_SPIN = 0.035
 const DRAG_SPEED = 0.006
 const INERTIA_DECAY = 3.2
@@ -57,7 +57,8 @@ const spinStep = new Quaternion()
 const worldUp = new Vector3(0, 1, 0)
 const scene = new Scene()
 const camera = new PerspectiveCamera(45, 1, 0.1, 20)
-camera.position.set(0, 0, CAMERA_Z)
+let fitZ = 2.6
+camera.position.set(0, 0, fitZ)
 
 const root = new Group()
 const cloud = new Group()
@@ -65,11 +66,26 @@ root.add(cloud)
 scene.add(root)
 
 const points = space.value.points
+const bounds = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] }
+for (const p of points) {
+  for (let a = 0; a < 3; a++) {
+    bounds.min[a] = Math.min(bounds.min[a]!, p.position[a]!)
+    bounds.max[a] = Math.max(bounds.max[a]!, p.position[a]!)
+  }
+}
+const center = new Vector3(
+  (bounds.min[0]! + bounds.max[0]!) / 2,
+  (bounds.min[1]! + bounds.max[1]!) / 2,
+  (bounds.min[2]! + bounds.max[2]!) / 2,
+)
+const body = new Group()
+body.position.copy(center).negate()
+cloud.add(body)
 const sphere = new IcosahedronGeometry(1, 1)
 const pointMaterial = new MeshBasicMaterial({ transparent: true, opacity: 0.85 })
 const mesh = new InstancedMesh(sphere, pointMaterial, points.length)
 const matrix = new Matrix4()
-cloud.add(mesh)
+body.add(mesh)
 
 const edgePositions: number[] = []
 for (const [a, b] of space.value.edges) {
@@ -78,14 +94,14 @@ for (const [a, b] of space.value.edges) {
 const edgeGeometry = new BufferGeometry()
 edgeGeometry.setAttribute('position', new Float32BufferAttribute(edgePositions, 3))
 const edgeMaterial = new LineBasicMaterial({ transparent: true, opacity: 0.16 })
-cloud.add(new LineSegments(edgeGeometry, edgeMaterial))
+body.add(new LineSegments(edgeGeometry, edgeMaterial))
 
 const queryGroup = new Group()
 const queryMaterial = new LineDashedMaterial({ dashSize: 0.025, gapSize: 0.018, transparent: true, opacity: 0.9 })
 const ringMaterial = new MeshBasicMaterial({ transparent: true, opacity: 0.95 })
 const ring = new Mesh(new RingGeometry(0.028, 0.038, 32), ringMaterial)
 queryGroup.add(ring)
-cloud.add(queryGroup)
+body.add(queryGroup)
 let queryLines: LineSegments | null = null
 
 const readPalette = () => {
@@ -190,11 +206,11 @@ const tick = (now: number) => {
   const focus = cluster ? centroids.value[cluster] : null
   if (focus) {
     root.updateMatrixWorld()
-    lookAt.set(focus[0], focus[1], focus[2]).applyMatrix4(cloud.matrixWorld)
-    target.set(lookAt.x * 0.95, lookAt.y * 0.95, FOCUS_Z)
+    lookAt.set(focus[0], focus[1], focus[2]).applyMatrix4(body.matrixWorld)
+    target.set(lookAt.x * 0.95, lookAt.y * 0.95, fitZ * FOCUS_RATIO)
   } else {
     lookAt.set(0, 0, 0)
-    target.set(0, 0, CAMERA_Z)
+    target.set(0, 0, fitZ)
   }
   const follow = damp(2.1, dt)
   camera.position.lerp(target, follow)
@@ -216,6 +232,22 @@ const stop = () => {
   cancelAnimationFrame(frame)
 }
 
+const margin = sizeOf(1) * 2.2
+const spinRadius = Math.max(...points.map((p) => Math.hypot(p.position[0] - center.x, p.position[2] - center.z)), 0.1) + margin
+const halfHeight = Math.max(...points.map((p) => Math.abs(p.position[1] - center.y)), 0.1) + margin
+
+/**
+ * Calcula la distancia de cámara a la que la nube llena el encuadre mientras gira sobre su eje vertical.
+ *
+ * @param {number} aspect Relación ancho/alto del lienzo.
+ * @returns {number} Distancia en el eje z.
+ */
+const fitDistance = (aspect: number) => {
+  const tanV = Math.tan(MathUtils.degToRad(camera.fov / 2))
+  const tanH = tanV * aspect
+  return Math.max(spinRadius / tanH, halfHeight / tanV) * FIT_PADDING + spinRadius * 0.12
+}
+
 const resize = () => {
   const el = host.value
   if (!el || !renderer) return
@@ -223,6 +255,7 @@ const resize = () => {
   if (!w || !h) return
   renderer.setSize(w, h, false)
   camera.aspect = w / h
+  fitZ = fitDistance(camera.aspect)
   camera.updateProjectionMatrix()
 }
 

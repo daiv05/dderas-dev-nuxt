@@ -108,7 +108,7 @@ for (const e of experienceList) {
 
 for (const [cluster, phrases] of Object.entries(capabilities)) {
   phrases.forEach((phrase, n) => {
-    items.push({ id: `cap:${cluster}:${n}`, label: phrase, cluster, href: '/#build', weight: 0.8, text: phrase })
+    items.push({ id: `cap:${cluster}:${n}`, label: phrase, cluster, href: '/work', weight: 0.8, text: phrase })
   })
 }
 

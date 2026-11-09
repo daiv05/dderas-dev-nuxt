@@ -1,7 +1,7 @@
 <template>
   <div class="query">
-    <form class="query__bar mono" role="search" @submit.prevent="submit">
-      <label :for="inputId" class="query__prompt">›</label>
+    <form class="query__bar" role="search" @submit.prevent="submit">
+      <label :for="inputId" class="query__prompt"><UiIcon name="search" :size="16" /></label>
       <input
         :id="inputId"
         v-model="text"
@@ -11,12 +11,11 @@
         spellcheck="false"
         :placeholder="t('home.query.placeholder')"
         :aria-label="t('home.query.label')"
-        @focus="stopTyping"
       />
-      <span class="query__meta" aria-hidden="true">top-5</span>
+      <span v-if="results.length" class="query__meta num" aria-hidden="true">{{ t('home.query.count', { n: results.length }) }}</span>
     </form>
 
-    <div class="query__chips mono" :aria-label="t('home.query.suggested')">
+    <div class="query__chips" :aria-label="t('home.query.suggested')">
       <button
         v-for="q in space.queries"
         :key="q.text"
@@ -30,11 +29,11 @@
     </div>
 
     <ol v-if="results.length" class="query__results" :aria-label="t('home.query.results')" aria-live="polite">
-      <li v-for="(r, i) in results" :key="r.id" class="query__result">
-        <span class="query__rank mono">{{ String(i + 1).padStart(2, '0') }}</span>
+      <li v-for="r in results" :key="r.id" class="query__result">
         <span :class="['query__dot', `is-${r.cluster}`]" aria-hidden="true"></span>
         <NuxtLink v-if="r.href" :to="localeHref(r.href)" :prefetch="false" class="query__label">{{ r.label }}</NuxtLink>
         <span v-else class="query__label">{{ r.label }}</span>
+        <span v-if="r.score !== null" class="query__score num" :title="t('home.query.score')">{{ r.score.toFixed(2) }}</span>
       </li>
     </ol>
   </div>
@@ -46,18 +45,20 @@ const props = withDefaults(defineProps<{ autoplay?: boolean }>(), { autoplay: fa
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { space, activeQuery, runQuery } = useEmbeddingSpace()
-const { allowMotion, ready } = useMotionPreference()
+const { ready } = useMotionPreference()
 
 const inputId = useId()
 const text = ref('')
-let typer: ReturnType<typeof setInterval> | null = null
 
 const results = computed(() => {
   const q = activeQuery.value
   if (!q) return []
   const seen = new Set<string>()
   return q.neighbors
-    .map((i) => space.value.points[i])
+    .map((i, rank) => {
+      const point = space.value.points[i]
+      return point ? { ...point, score: q.scores?.[rank] ?? null } : null
+    })
     .filter((p): p is NonNullable<typeof p> => !!p)
     .filter((p) => {
       const key = `${p.label}|${p.href}`
@@ -73,19 +74,12 @@ const localeHref = (href: string) => {
   return hash ? `${base}#${hash}` : base
 }
 
-const stopTyping = () => {
-  if (typer) clearInterval(typer)
-  typer = null
-}
-
 const pick = (value: string) => {
-  stopTyping()
   text.value = value
   runQuery(value)
 }
 
 const submit = () => {
-  stopTyping()
   const resolved = runQuery(text.value)
   if (resolved && !text.value.trim()) text.value = resolved.text
 }
@@ -93,34 +87,20 @@ const submit = () => {
 const autoplayFirst = () => {
   const first = space.value.queries[0]?.text
   if (!first || activeQuery.value) return
-  if (!allowMotion.value) {
-    pick(first)
-    return
-  }
-  let i = 0
-  typer = setInterval(() => {
-    i += 1
-    text.value = first.slice(0, i)
-    if (i >= first.length) {
-      stopTyping()
-      runQuery(first)
-    }
-  }, 35)
+  pick(first)
 }
 
 onMounted(() => {
   if (!props.autoplay) return
-  if (ready.value) setTimeout(autoplayFirst, 700)
+  if (ready.value) autoplayFirst()
   else {
     const stop = watch(ready, (r) => {
       if (!r) return
       stop()
-      setTimeout(autoplayFirst, 700)
+      autoplayFirst()
     })
   }
 })
-
-onBeforeUnmount(stopTyping)
 </script>
 
 <style scoped>
@@ -129,22 +109,27 @@ onBeforeUnmount(stopTyping)
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   min-width: 0;
-  max-width: 34rem;
 }
 
 .query__bar {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: var(--radius-sm);
-  padding: 0.7rem 0.9rem;
-  font-size: 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.query__bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .query__prompt {
-  color: var(--signal);
+  display: inline-flex;
+  color: var(--muted);
 }
 
 .query__input {
@@ -153,26 +138,26 @@ onBeforeUnmount(stopTyping)
   background: transparent;
   border: 0;
   outline: none;
-  color: inherit;
+  color: var(--ink);
   font: inherit;
+  font-size: 0.9375rem;
+}
+
+.query__input:focus-visible {
+  outline: none;
 }
 
 .query__input::placeholder {
-  color: color-mix(in srgb, var(--paper) 72%, transparent);
+  color: var(--muted);
 }
 
 .query__input::-webkit-search-cancel-button {
   display: none;
 }
 
-.query__bar:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .query__meta {
-  font-size: 0.65rem;
-  color: color-mix(in srgb, var(--paper) 78%, transparent);
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .query__chips {
@@ -183,31 +168,27 @@ onBeforeUnmount(stopTyping)
 
 .query__chip {
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
-  padding: 0.3rem 0.55rem;
+  background: var(--ink-5);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
   max-width: 100%;
   text-align: left;
   cursor: pointer;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .query__chip:hover,
 .query__chip.is-active {
   color: var(--ink);
-  border-color: var(--ink-35);
-}
-
-.query__chip:focus-visible {
-  outline: 2px solid var(--accent);
+  background: var(--ink-10);
 }
 
 .query__results {
   list-style: none;
-  margin: 0;
+  margin: 0.25rem 0 0;
   padding: 0;
   border-top: 1px solid var(--rule);
 }
@@ -216,14 +197,9 @@ onBeforeUnmount(stopTyping)
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.45rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.9rem;
-}
-
-.query__rank {
-  font-size: 0.65rem;
-  color: var(--accent);
+  font-size: 0.9375rem;
 }
 
 .query__dot {
@@ -250,10 +226,16 @@ onBeforeUnmount(stopTyping)
 }
 
 .query__label {
+  flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.query__score {
+  color: var(--muted);
+  font-size: 0.8125rem;
 }
 
 a.query__label:hover {

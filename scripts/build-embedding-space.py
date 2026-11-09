@@ -57,14 +57,18 @@ def main() -> None:
         for i, item in enumerate(items)
     ]
 
-    resolved_queries = [
-        {
-            "text": text,
-            "position": [round(float(v), 4) for v in query_coords[n]],
-            "neighbors": top_k(vectors @ query_vectors[n], QUERY_NEIGHBORS),
-        }
-        for n, text in enumerate(queries)
-    ]
+    resolved_queries = []
+    for n, text in enumerate(queries):
+        query_similarity = vectors @ query_vectors[n]
+        neighbors = top_k(query_similarity, QUERY_NEIGHBORS)
+        resolved_queries.append(
+            {
+                "text": text,
+                "position": [round(float(v), 4) for v in query_coords[n]],
+                "neighbors": neighbors,
+                "scores": [round(float(query_similarity[i]), 3) for i in neighbors],
+            }
+        )
 
     TARGET.write_text(
         json.dumps(

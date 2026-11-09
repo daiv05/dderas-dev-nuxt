@@ -14,6 +14,7 @@ export interface SpaceQuery {
   text: string
   position: Vec3
   neighbors: number[]
+  scores?: number[]
 }
 
 export interface EmbeddingSpaceData {

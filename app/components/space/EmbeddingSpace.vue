@@ -1,12 +1,14 @@
 <template>
   <div class="space" :class="{ 'space--live': showCanvas }">
-    <ClientOnly>
-      <div class="space__fallback">
-        <EmbeddingFallback />
-      </div>
-    </ClientOnly>
-    <LazyEmbeddingCanvas v-if="showCanvas" class="space__canvas" @error="failed = true" />
-    <ul class="space__legend mono" :aria-label="t('home.space.legend')">
+    <div class="space__stage">
+      <ClientOnly>
+        <div class="space__fallback">
+          <EmbeddingFallback />
+        </div>
+      </ClientOnly>
+      <LazyEmbeddingCanvas v-if="showCanvas" class="space__canvas" @error="failed = true" />
+    </div>
+    <ul class="space__legend" :aria-label="t('home.space.legend')">
       <li
         v-for="cluster in CLUSTERS"
         :key="cluster"
@@ -48,9 +50,16 @@ onMounted(() => {
 
 <style scoped>
 .space {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
+}
+
+.space__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 .space__fallback,
@@ -68,18 +77,14 @@ onMounted(() => {
 }
 
 .space__legend {
-  position: absolute;
-  right: var(--gutter);
-  top: 1.25rem;
   display: flex;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--rule);
   flex-wrap: wrap;
-  gap: 0.4rem 1rem;
+  gap: 0.35rem 1rem;
   list-style: none;
   margin: 0;
-  padding: 0;
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
