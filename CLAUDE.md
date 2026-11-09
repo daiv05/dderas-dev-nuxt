@@ -6,7 +6,7 @@ Guidance for AI agents working in this repository.
 
 Personal portfolio and blog by David Deras. Statically prerendered, bilingual (EN/ES), SSR-enabled. The home page is built around an interactive 3D embedding space of the site's own content.
 
-**Stack:** Nuxt 4 · Vue 3.5 · TypeScript (`ssr: true`) · Pinia · @nuxtjs/i18n v10 · @nuxt/content v3 · three.js · GSAP 3 + ScrollTrigger · Lenis · Vitest · @nuxtjs/sitemap · @nuxt/fonts (Fraunces, JetBrains Mono) · SQLite (better-sqlite3, used by @nuxt/content).
+**Stack:** Nuxt 4 · Vue 3.5 · TypeScript (`ssr: true`) · Pinia · @nuxtjs/i18n v10 · @nuxt/content v3 · three.js · GSAP 3 + ScrollTrigger · Lenis · Vitest · @nuxtjs/sitemap · @nuxt/fonts (Geist, Geist Mono) · SQLite (better-sqlite3, used by @nuxt/content).
 
 ## Commands
 
@@ -24,13 +24,13 @@ Personal portfolio and blog by David Deras. Statically prerendered, bilingual (E
 
 | Path | Contents |
 |---|---|
-| `app/assets/styles/` | `tokens.css` design tokens, reset, layout, components, utilities, markdown |
+| `app/assets/styles/` | `tokens.css` design tokens, reset, layout (`.column`, `.section`, `.row-list`), components, utilities, markdown |
 | `app/components/` | Registered with `pathPrefix: false` (`components/home/HomeHero.vue` is `<HomeHero>`) |
 | `app/components/ui/` | `UiButton`, `UiIcon`, `UiDialog`, `UiTag` |
 | `app/components/space/` | `EmbeddingSpace`, `EmbeddingCanvas.client`, `EmbeddingFallback`, `QueryConsole` |
-| `app/components/home/` | `HomeHero`, `HomeBuild`, `HomeWork`, `HomeExperience`, `HomeWriting`, `HomeContact`, `SectionHeading` |
+| `app/components/home/` | `HomeHero`, `HomeSpace`, `HomeWork`, `HomeExperience`, `HomeWriting`, `HomeContact`, `SectionHeading` |
 | `app/components/content/` | Markdown components used by `ContentRenderer` |
-| `app/composables/` | `useBlog`, `usePageSeo`, `useReveal`, `useMotionPreference`, `useEmbeddingSpace`, `useScrollStory` and others |
+| `app/composables/` | `useBlog`, `usePageSeo`, `useReveal`, `useMotionPreference`, `useEmbeddingSpace` and others |
 | `app/data/` | `contact.ts`, `projects.ts`, `experience.ts`, generated `embedding-space.json` |
 | `app/layouts/` | `default.vue`, `blog.vue` |
 | `app/locales/` | `en.json`, `es.json` |

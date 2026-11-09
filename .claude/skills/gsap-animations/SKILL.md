@@ -12,7 +12,6 @@ description: GSAP, ScrollTrigger and Lenis plugins, $gsap/$ScrollTrigger/$lenis 
 - `app/plugins/gsap.client.ts` - registers ScrollTrigger, provides `$gsap` and `$ScrollTrigger`
 - `app/plugins/lenis.client.ts` - Lenis smooth scrolling on `window`, provides `$lenis`
 - `app/composables/useReveal.ts` - `data-reveal` animations (see the `composables` skill)
-- `app/composables/useScrollStory.ts` - scroll-driven cluster selection (see the `embedding-space` skill)
 - `app/composables/useMotionPreference.ts` - motion gating
 - `app/router.options.ts` - hash scrolling with a 72px nav offset
 

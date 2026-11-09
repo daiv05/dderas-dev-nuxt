@@ -17,8 +17,8 @@ The Claude Code harness **auto-discovers** any `.claude/skills/<name>/SKILL.md` 
 | Skill | Covers | Primary project files |
 |-------|--------|-----------------------|
 | `css-system` | Global stylesheets, utility classes, dark mode | `app/assets/styles/*` |
-| `design-system` | Field Notes tokens, fonts, Ui primitives, icons | `app/assets/styles/tokens.css`, `app/components/ui/*`, `app/utils/icons.ts` |
-| `embedding-space` | 3D embedding space, query console, scroll story, data generation | `app/components/space/*`, `app/composables/useEmbeddingSpace.ts`, `app/utils/embedding-space.ts`, `scripts/*` |
+| `design-system` | Tokens, Geist fonts, Ui primitives, icons | `app/assets/styles/tokens.css`, `app/components/ui/*`, `app/utils/icons.ts` |
+| `embedding-space` | 3D embedding space, query console, hover-driven camera focus, data generation | `app/components/space/*`, `app/composables/useEmbeddingSpace.ts`, `app/utils/embedding-space.ts`, `scripts/*` |
 | `app-store` | Pinia store (theme/language), cookie persistence, theme class | `app/stores/app.ts`, `app/app.vue` |
 | `ssr-patterns` | SSR guards, hydration, useCookie, useState, client-only components | (cross-cutting) |
 | `i18n` | Bilingual EN/ES, useI18n, localePath, key namespaces | `app/locales/*.json`, `nuxt.config.ts` |

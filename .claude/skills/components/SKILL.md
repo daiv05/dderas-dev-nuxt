@@ -18,7 +18,7 @@ description: Auto-imported components - layout shell (SiteNav, SiteFooter), ui p
 
 ## Shell components
 
-- `SiteNav` - sticky header with brand, links (`work`, `experience`, `writing`, `resources`), `LocaleToggle`, `ThemeToggle` and a mobile panel; no props. The `experience` link points to `/#experience`.
+- `SiteNav` - sticky header with the "David Deras" brand, links (`work`, `experience`, `writing`, `resources`), `LocaleToggle`, `ThemeToggle` and a mobile panel; no props. The `experience` link points to `/#experience`.
 - `SiteFooter` - role, email, LinkedIn, GitHub and resources link from `contactInfo`; no props.
 - `ScrollTopButton` - fixed button that calls `$lenis.scrollTo(0)` or `window.scrollTo`.
 - `ThemeToggle` - ghost `UiButton` calling `appStore.toggleTheme()`; the icon renders inside `ClientOnly`.
@@ -44,7 +44,24 @@ description: Auto-imported components - layout shell (SiteNav, SiteFooter), ui p
 
 ## Home sections
 
-`HomeHero`, `HomeBuild`, `HomeWork`, `HomeExperience` (anchor `#experience`), `HomeWriting` and `HomeContact` take no props and read text from `home.*`. `SectionHeading` takes `index: string`, `title: string`, `note?: string`. They are composed in `app/pages/index.vue`.
+`HomeHero`, `HomeSpace`, `HomeWork` (anchor `#work`), `HomeExperience` (anchor `#experience`), `HomeWriting` (anchor `#writing`) and `HomeContact` (anchor `#contact`) take no props and read text from `home.*`. They are composed in `app/pages/index.vue`:
+
+```vue
+<HomeHero />
+<HomeSpace />
+<div class="column">
+  <HomeWork />
+  <HomeExperience />
+  <HomeWriting />
+  <HomeContact />
+</div>
+```
+
+- `HomeHero` - the intro: name, role, two bio paragraphs and contact buttons (`UiButton` solid mail, ghost LinkedIn and GitHub). The first bio paragraph is plain text; the second uses `<i18n-t scope="global">` with a `#doctorMaiz` slot that renders a `.prose-link` to `/work/doctormaiz`.
+- `HomeSpace` - `column-wide` block with the `EmbeddingSpace` frame (background `--canvas`, hairline border), the `home.space.title` heading with its caption, and `<QueryConsole autoplay />`.
+- `HomeWork` - hairline `row-list` of featured projects (name, category, metric). Hovering or focusing a row sets `activeCluster` from `useEmbeddingSpace()` to the project's cluster so the canvas camera eases to it; leaving the list or blurring resets it to `null`.
+- `HomeExperience`, `HomeWriting`, `HomeContact` - `.section` blocks with an `h2.section__title`, hairline rows and a `.section-more` link where relevant.
+- `SectionHeading` - plain `h2` plus an optional note. Props: `title: string`, `note?: string`, `index?: string` (accepted but not rendered).
 
 ## Content components
 
@@ -69,7 +86,7 @@ definePageMeta({ layout: 'blog' })
 
 | Layout | Structure |
 |--------|-----------|
-| `default` | skip link, `SiteNav`, `<main id="main">`, `SiteFooter`, `ScrollTopButton` |
+| `default` | skip link, `SiteNav`, `<main id="main">`, `SiteFooter`, `ScrollTopButton`; pages place content in `.column` (42rem) or `.column-wide` (60rem) |
 | `blog` | sticky header with brand and post count, back link, `LocaleToggle`, `ThemeToggle`, `<main id="main">` with a 900px container, `SiteFooter`, `ScrollTopButton`, `ImageViewer` |
 
 Both layouts scroll on `window`. In `blog`, clicking an `img` inside `.markdown-body` (not inside a link) opens `ImageViewer`.

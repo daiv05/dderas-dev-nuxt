@@ -1,6 +1,6 @@
 ---
 name: composables
-description: Project composables - useBlog, usePageSeo, useSiteSeoDefaults, useBlogScroll, useReveal, useMotionPreference, useEmbeddingSpace, useScrollStory. Use when consuming blog, SEO, motion, reveal or embedding space logic.
+description: Project composables - useBlog, usePageSeo, useSiteSeoDefaults, useBlogScroll, useReveal, useMotionPreference, useEmbeddingSpace. Use when consuming blog, SEO, motion, reveal or embedding space logic.
 ---
 
 # Composables
@@ -16,7 +16,6 @@ description: Project composables - useBlog, usePageSeo, useSiteSeoDefaults, useB
 - `app/composables/useReveal.ts`
 - `app/composables/useMotionPreference.ts`
 - `app/composables/useEmbeddingSpace.ts`
-- `app/composables/useScrollStory.ts`
 
 ## useBlog()
 
@@ -108,7 +107,7 @@ useReveal(root)
 
 It runs inside `gsap.context()` scoped to `root`, uses `$gsap` and `$ScrollTrigger`, does nothing while `allowMotion` is false, starts when it becomes true, and reverts on unmount.
 
-## useEmbeddingSpace() and useScrollStory()
+## useEmbeddingSpace()
 
 See the `embedding-space` skill.
 
