@@ -1,6 +1,6 @@
 export const contactInfo = {
   name: 'David Deras',
-  title: 'Software Engineer',
+  title: 'Tech Lead',
   location: 'San Salvador, El Salvador',
   city: 'San Salvador',
   country: 'El Salvador',
@@ -10,5 +10,6 @@ export const contactInfo = {
   socials: {
     github: 'https://github.com/daiv05',
     linkedin: 'https://www.linkedin.com/in/dderas',
+    huggingface: 'https://huggingface.co/daiv05',
   },
 } as const

@@ -29,9 +29,10 @@ contactInfo.email
 contactInfo.siteUrl
 contactInfo.socials.github
 contactInfo.socials.linkedin
+contactInfo.socials.huggingface
 ```
 
-There is no `twitter` field.
+There is no `twitter` field. `title` is the current role and `socials` feeds the `sameAs` list of the home page JSON-LD, so a new profile URL belongs there.
 
 ## projects.ts
 

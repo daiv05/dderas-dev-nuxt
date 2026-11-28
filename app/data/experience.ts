@@ -7,9 +7,32 @@ export interface ExperienceEntry {
 
 export const experienceList: ExperienceEntry[] = [
   {
+    id: 'innovacion-lead',
+    start: '2026-09',
+    end: null,
+    translations: {
+      en: {
+        role: 'Tech Lead',
+        org: 'Secretaría de Innovación de la Presidencia',
+        bullets: [
+          'I lead a team of 4 and still write code. I own architecture, code review, planning and deployment.',
+          'We run five systems in parallel, including Family Friendly El Salvador and the course and academy platform of a technology school, and build AI integrations into new and existing systems, using AI and automation in our own development.',
+        ],
+      },
+      es: {
+        role: 'Tech Lead',
+        org: 'Secretaría de Innovación de la Presidencia',
+        bullets: [
+          'Lidero un equipo de 4 personas y sigo programando. Respondo por la arquitectura, la revisión de código, la planificación y el despliegue.',
+          'Llevamos en paralelo cinco sistemas, entre ellos Family Friendly El Salvador y la plataforma de cursos y academias de una escuela de tecnología, e integramos IA en sistemas nuevos y existentes con apoyo de IA y automatizaciones en el desarrollo.',
+        ],
+      },
+    },
+  },
+  {
     id: 'innovacion-swe',
     start: '2024-01',
-    end: null,
+    end: '2026-09',
     translations: {
       en: {
         role: 'Software Engineer (Full Stack & AI)',
@@ -43,12 +66,12 @@ export const experienceList: ExperienceEntry[] = [
       en: {
         role: 'Frontend Developer Intern',
         org: 'Secretaría de Innovación de la Presidencia',
-        bullets: ['Built Vue.js and Vuetify screens connected to REST APIs for internal government systems.'],
+        bullets: ['Built Vue.js and Vuetify interfaces connected to REST APIs for internal government systems.'],
       },
       es: {
         role: 'Pasante de Desarrollo Frontend',
         org: 'Secretaría de Innovación de la Presidencia',
-        bullets: ['Hice pantallas en Vue.js y Vuetify conectadas a APIs REST para sistemas internos del gobierno.'],
+        bullets: ['Desarrollé interfaces en Vue.js y Vuetify conectadas a APIs REST para sistemas internos del gobierno.'],
       },
     },
   },

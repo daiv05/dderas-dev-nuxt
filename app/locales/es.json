@@ -83,8 +83,8 @@
     "siteName": "DDeras",
     "twitterHandle": "",
     "defaults": {
-      "title": "Ingeniero de Software | Agentes de IA, LLM y RAG",
-      "description": "David Deras construye agentes de IA, pipelines de generación aumentada por recuperación y las plataformas full stack que los ejecutan. Casos de estudio, experiencia y escritura técnica sobre machine learning.",
+      "title": "Tech Lead e Ingeniero de Software | Agentes de IA, LLM y RAG",
+      "description": "David Deras es Tech Lead y construye agentes de IA, pipelines de generación aumentada por recuperación y las plataformas full stack que los ejecutan. Casos de estudio, experiencia y escritura técnica sobre machine learning.",
       "keywords": [
         "David Deras",
         "Ingeniero de Software",
@@ -113,8 +113,8 @@
     },
     "pages": {
       "home": {
-        "title": "Ingeniero de Software | Agentes de IA, LLM y RAG",
-        "description": "David Deras construye agentes de IA, pipelines de generación aumentada por recuperación y las plataformas full stack que los ejecutan. Casos de estudio, experiencia y escritura técnica sobre machine learning.",
+        "title": "Tech Lead e Ingeniero de Software | Agentes de IA, LLM y RAG",
+        "description": "David Deras es Tech Lead y construye agentes de IA, pipelines de generación aumentada por recuperación y las plataformas full stack que los ejecutan. Casos de estudio, experiencia y escritura técnica sobre machine learning.",
         "keywords": [
           "David Deras",
           "Ingeniero de Software",
@@ -339,9 +339,9 @@
       "score": "Similitud coseno"
     },
     "intro": {
-      "role": "Ingeniero de software en San Salvador, El Salvador",
-      "bio": "Soy ingeniero de software en la Secretaría de Innovación de El Salvador. La mayor parte de mi trabajo son asistentes con LLM para servicios públicos y los sistemas de recuperación que los alimentan, además de las apps en Laravel y Vue donde viven.",
-      "bio2": "También estoy cursando una especialización en Machine Learning. Mi proyecto ahí, {doctorMaiz}, diagnostica enfermedades de la hoja del maíz con una sola foto, sin conexión y en el teléfono.",
+      "role": "Tech Lead e ingeniero de software en San Salvador, El Salvador",
+      "bio": "Soy Tech Lead en la Secretaría de Innovación de El Salvador: lidero un equipo de 4 personas y sigo programando. La mayor parte de mi trabajo son asistentes con LLM para servicios públicos y los sistemas de recuperación que los alimentan, además de las apps en Laravel y Vue donde viven.",
+      "bio2": "Soy egresado de Ingeniería de Sistemas Informáticos y estoy terminando la especialización en Machine Learning. Mi proyecto ahí, {doctorMaiz}, diagnostica enfermedades de la hoja del maíz con una sola foto, sin conexión y en el teléfono.",
       "cta": "Escríbeme"
     }
   },

@@ -72,6 +72,11 @@ usePageSeo('work', {
 - Open Graph: `og:site_name`, `og:locale`, `og:type`, `og:url`, `og:title`, `og:description`, `og:image`, `og:image:alt`
 - Twitter: `twitter:card` (`summary_large_image`), `twitter:title`, `twitter:description`, `twitter:image`, plus `twitter:site` and `twitter:creator` only when `seo.twitterHandle` is not empty (the handle is normalized to start with `@`)
 
+## Structured data
+
+- `app/pages/index.vue` emits a `ProfilePage` JSON-LD whose `mainEntity` is a `Person` built from `contactInfo`, `home.intro.bio` and the photo at `/img/me/david-deras.webp`; keep it in sync with the visible intro text
+- `app/pages/blog/[slug].vue` emits the article JSON-LD
+
 ## Adding a pageKey
 
 1. Add `seo.pages.<key>` in `en.json` and `es.json`
