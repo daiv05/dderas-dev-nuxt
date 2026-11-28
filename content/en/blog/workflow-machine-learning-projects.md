@@ -5,6 +5,8 @@ slug: 'workflow-machine-learning-projects'
 order: 4
 date: 2026-04-18
 summary: 'Discover the typical workflow of a machine learning project, from data collection to model implementation, and learn about best practices and common challenges in the field of data science.'
+seoTitle: 'Machine Learning Project Workflow: 9 Steps Explained'
+seoDescription: 'The 9-step workflow of a machine learning project, from problem definition and feature engineering to deployment, with a fintech churn case study.'
 tags: ['machine learning', 'data science', 'ml projects', 'workflow']
 image: /blog/workflow-machine-learning-projects/shared/workflow.webp
 author: David Deras

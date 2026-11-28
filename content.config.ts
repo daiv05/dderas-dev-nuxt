@@ -12,6 +12,8 @@ const blogSchema = z.object({
   author: z.string().optional(),
   tags: z.array(z.string()).optional(),
   summary: z.string().optional(),
+  seoTitle: z.string().optional(),
+  seoDescription: z.string().optional(),
   image: z.string().optional(),
 });
 

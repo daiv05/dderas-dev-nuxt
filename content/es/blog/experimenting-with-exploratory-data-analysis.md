@@ -5,6 +5,8 @@ slug: 'experimenting-with-exploratory-data-analysis'
 order: 5
 date: 2026-04-19
 summary: 'En este artículo, exploraremos el proceso de análisis exploratorio de datos (EDA) en el contexto de proyectos de aprendizaje automático.'
+seoTitle: 'Análisis exploratorio de datos (EDA) con Python'
+seoDescription: 'Aprende cómo funciona el análisis exploratorio de datos (EDA) en machine learning con un ejemplo práctico en Python: estimar las ventas de una cafetería.'
 tags: ['aprendizaje automático', 'análisis de datos', 'eda', 'proyectos de machine learning', 'análisis exploratorio']
 image: /blog/experimenting-with-exploratory-data-analysis/shared/eda.webp
 author: David Deras

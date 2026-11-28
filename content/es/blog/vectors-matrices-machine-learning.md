@@ -5,6 +5,8 @@ slug: "vectors-matrices-machine-learning"
 order: 7
 date: 2026-04-25
 summary: "Los vectores son una parte esencial del aprendizaje automático, ya que permiten representar datos y parámetros de modelos de manera eficiente. En este artículo, exploraremos su definición y aplicación en algoritmos de machine learning."
+seoTitle: "Vectores y matrices en Machine Learning con Python"
+seoDescription: "Cómo el machine learning representa los datos con vectores y matrices, cómo los usan algoritmos y librerías, y ejercicios prácticos para dominar lo básico."
 tags: ["aprendizaje automático", "vectores", "matrices", "álgebra lineal", "machine learning", "linear algebra"]
 image: /blog/vectors-matrices-machine-learning/shared/vectors-matrices.webp
 author: David Deras

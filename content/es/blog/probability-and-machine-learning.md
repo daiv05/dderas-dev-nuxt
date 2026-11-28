@@ -5,6 +5,8 @@ slug: "probability-and-machine-learning"
 order: 9
 date: 2026-05-05
 summary: "La probabilidad nos permite modelar la incertidumbre y tomar decisiones informadas. En este artículo, exploraremos cómo se utiliza esta herramienta en el contexto del aprendizaje automático."
+seoTitle: "Probabilidad en Machine Learning: Naive Bayes explicado"
+seoDescription: "Aprende los conceptos de probabilidad detrás del machine learning: árboles de probabilidad, un ejemplo de aplicación y Naive Bayes en la práctica con Python."
 tags:
   [
     "aprendizaje automático",

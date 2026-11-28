@@ -5,6 +5,8 @@ slug: "experimenting-with-titanic-dataset"
 order: 6
 date: 2026-04-23
 summary: "Exploremos el dataset de supervivencia del Titanic utilizando técnicas de análisis exploratorio de datos (EDA) para descubrir patrones y relaciones entre las características de los pasajeros y su supervivencia."
+seoTitle: "Análisis del dataset del Titanic en Python: EDA paso a paso"
+seoDescription: "Explora el dataset del Titanic con análisis exploratorio de datos en Python y descubre qué características de los pasajeros influyen en sobrevivir."
 tags:
   [
     "aprendizaje automático",

@@ -5,6 +5,8 @@ slug: 'getting-started-vue-vite'
 order: 1
 date: 2025-12-04
 summary: 'Una guía completa para configurar tu primer proyecto Vue 3 con Vite, incluyendo mejores prácticas y herramientas modernas.'
+seoTitle: 'Crear proyecto Vue 3 con Vite: Router, Pinia y Tailwind v4'
+seoDescription: 'Aprende a crear un proyecto Vue 3 con Vite paso a paso: estructura, Vue Router, Pinia, composables, Tailwind CSS v4 y GitHub. Guía para principiantes.'
 tags: ['vue.js', 'vite', 'tailwind css', 'javascript', 'frontend development', 'vue router', 'pinia']
 image: /blog/getting-started-vue-vite/shared/vite+vue.webp
 author: David Deras

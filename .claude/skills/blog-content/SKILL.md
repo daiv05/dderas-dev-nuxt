@@ -29,6 +29,8 @@ tags:                      # optional
   - Vue
   - TypeScript
 summary: "Short summary"   # optional, used in cards and SEO
+seoTitle: "Search-optimized title"
+seoDescription: "Search-optimized description"
 image: /blog/my-article/shared/cover.webp  # optional
 sitemap:                   # optional
   priority: 0.7
@@ -50,6 +52,8 @@ sitemap:                   # optional
 | `author` | string | No |
 | `tags` | string[] | No |
 | `summary` | string | No |
+| `seoTitle` | string (falls back to `title`) | No |
+| `seoDescription` | string (falls back to `summary`) | No |
 | `image` | string (/public path) | No |
 | `sitemap` | object | No |
 

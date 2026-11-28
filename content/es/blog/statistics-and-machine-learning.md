@@ -5,6 +5,8 @@ slug: "statistics-and-machine-learning"
 order: 8
 date: 2026-05-06
 summary: "La estadística nos permite analizar y entender los datos. En este artículo, exploraremos un poco más sobre la estadística descriptiva e inferencial, y cómo estos conceptos son fundamentales para el aprendizaje automático."
+seoTitle: "Estadística para Machine Learning: descriptiva e inferencial"
+seoDescription: "Estadística descriptiva e inferencial para machine learning: tablas de frecuencia, distribuciones y por qué estos conceptos importan en los modelos."
 tags:
   [
     "aprendizaje automático",

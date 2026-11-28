@@ -5,6 +5,8 @@ slug: "statistical-tests-and-machine-learning"
 order: 10
 date: 2026-05-12
 summary: "Las pruebas estadísticas nos permiten evaluar hipótesis y tomar decisiones basadas en datos. En este artículo, exploraremos cómo se utiliza esta herramienta en el contexto del aprendizaje automático."
+seoTitle: "Pruebas estadísticas en Machine Learning explicadas"
+seoDescription: "Qué son las pruebas estadísticas, cómo evalúan hipótesis y cómo se usan para tomar decisiones basadas en datos en proyectos de aprendizaje automático."
 tags:
   [
     "aprendizaje automático",

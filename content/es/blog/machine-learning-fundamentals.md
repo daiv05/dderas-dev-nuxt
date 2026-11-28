@@ -5,6 +5,8 @@ slug: 'machine-learning-fundamentals'
 order: 2
 date: 2026-03-30
 summary: 'Conceptos básicos para iniciar en el mundo del aprendizaje automático'
+seoTitle: 'Fundamentos de Machine Learning para principiantes'
+seoDescription: 'Entiende lo básico del aprendizaje automático: subcampos de la IA, cómo aprende una máquina, el pipeline de un proyecto, memorizar vs. aprender y ética.'
 tags: ['aprendizaje automático', 'inteligencia artificial', 'python', 'data science', 'machine learning', 'fundamentos de machine learning', 'aprendizaje supervisado', 'aprendizaje no supervisado', 'aprendizaje por refuerzo']
 image: /blog/machine-learning-fundamentals/shared/ml-fundamentals.webp
 author: David Deras

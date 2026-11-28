@@ -5,6 +5,8 @@ slug: "probability-and-machine-learning"
 order: 9
 date: 2026-05-05
 summary: "Probability allows us to model uncertainty and make informed decisions. In this article, we will explore how this tool is used in the context of machine learning."
+seoTitle: "Probability for Machine Learning: Naive Bayes Explained"
+seoDescription: "Learn the probability concepts behind machine learning: probability trees, a worked application example and Naive Bayes in practice with Python."
 tags:
   [
     "machine learning",

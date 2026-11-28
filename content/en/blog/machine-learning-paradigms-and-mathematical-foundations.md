@@ -5,6 +5,8 @@ slug: 'machine-learning-paradigms-and-mathematical-foundations'
 order: 3
 date: 2026-04-06
 summary: 'Types of machine learning, common algorithms and essential mathematical foundations for understanding how machine learning models work.'
+seoTitle: 'Types of Machine Learning and Their Math Foundations'
+seoDescription: 'Supervised, unsupervised and reinforcement learning explained, plus the math behind ML models: validation, optimization and the ML process.'
 tags: ['machine learning', 'artificial intelligence', 'python', 'data science', 'machine learning fundamentals', 'supervised learning', 'unsupervised learning', 'reinforcement learning']
 image: /blog/machine-learning-paradigms-and-mathematical-foundations/shared/ml-paradigms.webp
 author: David Deras

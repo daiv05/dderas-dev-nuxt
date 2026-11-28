@@ -5,6 +5,8 @@ slug: "ai-capabilities-and-limitations"
 order: 20
 date: 2026-05-14
 summary: "La inteligencia artificial tiene capacidades impressionantes, pero también presenta limitaciones importantes. En este artículo, exploraremos ambas facetas en el contexto del aprendizaje automático."
+seoTitle: "Capacidades y limitaciones de la inteligencia artificial"
+seoDescription: "Qué puede y qué no puede hacer la IA hoy: cómo un modelo decide qué responder y cuáles son sus límites en el contexto del aprendizaje automático."
 tags:
   [
     "inteligencia artificial",

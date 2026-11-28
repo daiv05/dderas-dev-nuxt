@@ -5,6 +5,8 @@ slug: "risk-prediction-model-adolescents-sv-2013"
 order: 21
 date: 2026-06-25
 summary: "En este artículo, crearemos modelos de predicción de riesgo en adolescentes utilizando el conjunto de datos del Global School-Based Student Health Survey 2013 para El Salvador."
+seoTitle: "Predicción de riesgo en adolescentes con ML (El Salvador)"
+seoDescription: "Modelos de machine learning en Python para predecir el IMC y el riesgo de salud mental en adolescentes con la encuesta GSHS 2013 de El Salvador."
 tags:
   [
     "machine learning",

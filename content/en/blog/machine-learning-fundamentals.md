@@ -5,6 +5,8 @@ slug: 'machine-learning-fundamentals'
 order: 2
 date: 2026-03-30
 summary: 'Basic concepts for starting in the world of machine learning'
+seoTitle: 'Machine Learning Fundamentals for Beginners'
+seoDescription: 'Understand the basics of machine learning: AI subfields, how a machine learns, the pipeline of an AI project, memorizing vs. learning, and ethics in AI.'
 tags: ['machine learning', 'artificial intelligence', 'python', 'data science', 'machine learning fundamentals', 'supervised learning', 'unsupervised learning', 'reinforcement learning']
 image: /blog/machine-learning-fundamentals/shared/ml-fundamentals.webp
 author: David Deras

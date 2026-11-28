@@ -147,8 +147,10 @@ const canonicalUrl = computed(() => {
   }
 })
 
-const seoTitle = computed(() => post.value?.title || t('seo.pages.blog.title'))
-const seoDescription = computed(() => post.value?.summary || t('seo.pages.blog.description'))
+const seoTitle = computed(() => post.value?.seoTitle || post.value?.title || t('seo.pages.blog.title'))
+const seoDescription = computed(
+  () => post.value?.seoDescription || post.value?.summary || t('seo.pages.blog.description')
+)
 const seoImage = computed(() => {
   const raw = post.value?.image || siteUrl + t('seo.defaults.ogImage')
   if (!raw) return raw

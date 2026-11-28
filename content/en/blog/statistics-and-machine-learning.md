@@ -5,6 +5,8 @@ slug: "statistics-and-machine-learning"
 order: 8
 date: 2026-05-06
 summary: "Statistics allows us to analyze and understand data. In this article, we will explore more about descriptive and inferential statistics, and how these concepts are fundamental for machine learning."
+seoTitle: "Statistics for Machine Learning: Descriptive & Inferential"
+seoDescription: "Descriptive and inferential statistics explained for machine learning: frequency tables, distributions, and why these concepts matter for ML models."
 tags:
   [
     "machine learning",

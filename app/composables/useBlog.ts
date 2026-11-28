@@ -14,6 +14,8 @@ export interface BlogPost {
   author?: string
   tags?: string[]
   summary?: string
+  seoTitle?: string
+  seoDescription?: string
   image?: string
   id?: string
   path?: string

@@ -5,6 +5,8 @@ slug: 'workflow-machine-learning-projects'
 order: 4
 date: 2026-04-18
 summary: 'Descubre el flujo típico de un proyecto de aprendizaje automático, desde la recopilación de datos hasta la implementación del modelo, y aprende sobre las mejores prácticas y desafíos comunes en el campo de la ciencia de datos.'
+seoTitle: 'Flujo de un proyecto de Machine Learning en 9 pasos'
+seoDescription: 'Los 9 pasos de un proyecto de machine learning, del problema al despliegue pasando por el feature engineering, con un caso de churn en una fintech.'
 tags: ['machine learning', 'data science', 'proyectos de ml', 'flujo de trabajo']
 image: /blog/workflow-machine-learning-projects/shared/workflow.webp
 author: David Deras
