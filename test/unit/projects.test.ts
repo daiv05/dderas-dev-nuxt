@@ -17,8 +17,8 @@ describe('projects data', () => {
   it('features DoctorMaiz, ReportFIA and Vynta in that order', () => {
     expect(projectList.filter((p) => p.featured).map((p) => p.id)).toEqual(['doctormaiz', 'reportfia', 'vynta'])
   })
-  it('links ReportFIA public repository', () => {
-    expect(getProject('reportfia')?.links.repo).toBe('https://github.com/daiv05/reportes-ues')
+  it('keeps the ReportFIA repository private', () => {
+    expect(getProject('reportfia')?.links.repo).toBeNull()
   })
 })
 

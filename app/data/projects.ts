@@ -85,7 +85,7 @@ export const projectList: Project[] = [
   },
   {
     "id": "doctormaiz",
-    "date": "2025",
+    "date": "2026",
     "tags": [
       "PyTorch",
       "EfficientNet-Lite0",
@@ -176,7 +176,7 @@ export const projectList: Project[] = [
     },
     "links": {
       "live": null,
-      "repo": "https://github.com/daiv05/reportes-ues",
+      "repo": null,
       "dataset": null
     },
     "translations": {
