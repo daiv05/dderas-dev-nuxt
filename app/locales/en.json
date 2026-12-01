@@ -84,7 +84,7 @@
     "twitterHandle": "",
     "defaults": {
       "title": "Tech Lead & Software Engineer | AI Agents, LLM & RAG Systems",
-      "description": "David Deras is a Tech Lead who builds AI agents, retrieval-augmented generation pipelines and the full-stack platforms that run them. Case studies, experience and technical writing on machine learning.",
+      "description": "David Deras is a Tech Lead who builds AI agents, retrieval-augmented generation pipelines and the full-stack apps they run in. Case studies, experience and technical writing on machine learning.",
       "keywords": [
         "David Deras",
         "Software Engineer",
@@ -114,7 +114,7 @@
     "pages": {
       "home": {
         "title": "Tech Lead & Software Engineer | AI Agents, LLM & RAG Systems",
-        "description": "David Deras is a Tech Lead who builds AI agents, retrieval-augmented generation pipelines and the full-stack platforms that run them. Case studies, experience and technical writing on machine learning.",
+        "description": "David Deras is a Tech Lead who builds AI agents, retrieval-augmented generation pipelines and the full-stack apps they run in. Case studies, experience and technical writing on machine learning.",
         "keywords": [
           "David Deras",
           "Software Engineer",
@@ -340,8 +340,8 @@
     },
     "intro": {
       "role": "Tech Lead and software engineer in San Salvador, El Salvador",
-      "bio": "I'm a Tech Lead at El Salvador's Secretaría de Innovación: I lead a team of 4 and still write code. Most of my work is LLM assistants for public services and the retrieval systems behind them, plus the Laravel and Vue apps they run in.",
-      "bio2": "I've completed the coursework for Computer Systems Engineering and I'm finishing a Machine Learning specialization. My project there, {doctorMaiz}, diagnoses maize leaf diseases from a single photo, offline on a phone.",
+      "bio": "I'm a Tech Lead at El Salvador's Secretaría de Innovación, running a team of four. Most of what I build is LLM assistants for public services, the retrieval behind them, and the Laravel and Vue apps they live in.",
+      "bio2": "I've completed the coursework for Computer Systems Engineering and I'm finishing a Machine Learning specialization, where I built {doctorMaiz}. It diagnoses maize leaf diseases from a single photo, offline on a phone.",
       "cta": "Email me"
     }
   },
