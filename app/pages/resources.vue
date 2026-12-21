@@ -50,6 +50,7 @@
                   :key="book.title" 
                   :href="book.link"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="book-item-card"
                 >
                   <div class="book-cover-placeholder">
