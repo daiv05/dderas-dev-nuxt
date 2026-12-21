@@ -53,6 +53,7 @@
     "@intlify/shared": "^11.5.2",
     "readdir-glob": {
       "minimatch": "^11.0.19"
-    }
+    },
+    "esbuild": "^0.28.2"
   }
 }
